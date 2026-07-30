@@ -1,0 +1,13 @@
+{
+  "demo": [
+    {
+      "id": "market-dynamics",
+      "title": "Market Dynamics",
+      "icon": "📊",
+      "paletteKey": "emerald",
+      "description": "Economic ecosystem explorer with risk pressure maps, cascade flows, financial tension charts, and circular flow analysis.",
+      "url": "/plugins/market-dynamics.iife.js",
+      "globalName": "MarketDynamicsPlugin"
+    }
+  ]
+}
