@@ -14,8 +14,9 @@ import { EnterpriseDeathValley } from "./EnterpriseDeathValley";
 import { SupplyChainChokepoints } from "./SupplyChainChokepoints";
 import { CompetitiveLandscape } from "./CompetitiveLandscape";
 import { TailRiskExposure } from "./TailRiskExposure";
+import { VentureFlow } from "./VentureFlow";
 
-type ViewMode = "graph" | "graph3d" | "pressure" | "cascade" | "tension" | "circular" | "power" | "deathvalley" | "supplychain" | "landscape" | "tailrisk";
+type ViewMode = "graph" | "graph3d" | "pressure" | "cascade" | "tension" | "circular" | "power" | "deathvalley" | "supplychain" | "landscape" | "tailrisk" | "venture";
 
 interface MarketDynamicsExplorerProps {
   startUri?: string;
@@ -184,6 +185,9 @@ export function MarketDynamicsExplorer({ startUri }: MarketDynamicsExplorerProps
           <button onClick={() => setMode("tailrisk")} style={modeButtonStyle(mode === "tailrisk", "#F97316")}>
             Tail Risk
           </button>
+          <button onClick={() => setMode("venture")} style={modeButtonStyle(mode === "venture", "#8B5CF6")}>
+            Venture
+          </button>
         </div>
 
         <div style={{ width: 1, height: 20, background: theme.border.default, margin: "0 4px" }} />
@@ -258,7 +262,7 @@ export function MarketDynamicsExplorer({ startUri }: MarketDynamicsExplorerProps
           </>
         )}
 
-        {(mode === "pressure" || mode === "tension" || mode === "circular" || mode === "power" || mode === "deathvalley" || mode === "supplychain" || mode === "landscape" || mode === "tailrisk") && <div style={{ flex: 1 }} />}
+        {(mode === "pressure" || mode === "tension" || mode === "circular" || mode === "power" || mode === "deathvalley" || mode === "supplychain" || mode === "landscape" || mode === "tailrisk" || mode === "venture") && <div style={{ flex: 1 }} />}
       </div>
 
       {/* Content */}
@@ -315,6 +319,13 @@ export function MarketDynamicsExplorer({ startUri }: MarketDynamicsExplorerProps
             </div>
           )}
         </div>
+      ) : mode === "venture" ? (
+        <VentureFlow
+          onEntitySelect={(uri) => {
+            setMode("graph");
+            state.handleNodeNavigate(uri);
+          }}
+        />
       ) : mode === "tailrisk" ? (
         <TailRiskExposure
           onEntitySelect={(uri) => {
