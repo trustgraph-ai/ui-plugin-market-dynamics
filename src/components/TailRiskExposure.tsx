@@ -1,15 +1,13 @@
 import { useMemo, useState, useCallback, useRef, useEffect } from "react";
 import { useTheme, LoadingState } from "@trustgraph/trustkit";
 import { useTailRiskData } from "../hooks/useTailRiskData";
-import type { TailRisk, ExposedOrg } from "../hooks/useTailRiskData";
+import type { TailRisk } from "../hooks/useTailRiskData";
 
-const PAD = { top: 60, bottom: 30 };
-const RISK_COL_W = 300;
-const ORG_COL_W = 180;
-const LINK_GAP = 200;
-const ROW_H = 95;
-const RISK_R = 24;
-const ORG_R = 16;
+const LABEL_W = 240;
+const COL_W = 44;
+const ROW_H = 40;
+const PAD = { top: 140, left: 20, right: 260, bottom: 30 };
+const CELL_R = 14;
 
 function formatUSD(n: number): string {
   const abs = Math.abs(n);
@@ -31,16 +29,16 @@ const RISK_COLORS: Record<string, string> = {
   risk: "#6B7280",
 };
 
-const RISK_ICONS: Record<string, string> = {
-  obsolescence: "⏳",
-  "cost-of-capital": "💰",
-  macro: "🌊",
-  spof: "⚠",
-  grid: "⚡",
-  bottleneck: "🔒",
-  technical: "⚙",
-  regulatory: "📋",
-  risk: "●",
+const RISK_TYPE_LABELS: Record<string, string> = {
+  obsolescence: "Obsolescence",
+  "cost-of-capital": "Cost of Capital",
+  macro: "Macro Factor",
+  spof: "SPOF",
+  grid: "Grid Risk",
+  bottleneck: "Bottleneck",
+  technical: "Technical",
+  regulatory: "Regulatory",
+  risk: "Risk",
 };
 
 interface TailRiskExposureProps {
@@ -52,7 +50,8 @@ export function TailRiskExposure({ onEntitySelect }: TailRiskExposureProps) {
   const data = useTailRiskData();
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [containerW, setContainerW] = useState(1000);
-  const [hovered, setHovered] = useState<string | null>(null);
+  const [hoveredRisk, setHoveredRisk] = useState<string | null>(null);
+  const [hoveredOrg, setHoveredOrg] = useState<string | null>(null);
   const [selectedRisk, setSelectedRisk] = useState<TailRisk | null>(null);
 
   const setRef = useCallback((el: HTMLDivElement | null) => {
@@ -68,49 +67,35 @@ export function TailRiskExposure({ onEntitySelect }: TailRiskExposureProps) {
     return () => ro.disconnect();
   }, []);
 
-  const panelW = 260;
-  const svgW = containerW - panelW;
-
-  const layout = useMemo(() => {
+  const matrix = useMemo(() => {
     if (data.risks.length === 0) return null;
 
-    const riskX = RISK_COL_W / 2 + 20;
-    const orgX = RISK_COL_W + LINK_GAP + ORG_COL_W / 2;
-
-    const allOrgs = new Map<string, { label: string; risks: string[] }>();
+    const orgMap = new Map<string, { label: string; count: number }>();
     for (const r of data.risks) {
       for (const org of r.exposedOrgs) {
-        if (!allOrgs.has(org.uri)) allOrgs.set(org.uri, { label: org.label, risks: [] });
-        allOrgs.get(org.uri)!.risks.push(r.uri);
+        const existing = orgMap.get(org.uri);
+        if (existing) existing.count++;
+        else orgMap.set(org.uri, { label: org.label, count: 1 });
       }
     }
 
-    const orgList = [...allOrgs.entries()]
-      .sort((a, b) => b[1].risks.length - a[1].risks.length);
+    const orgs = [...orgMap.entries()]
+      .sort((a, b) => b[1].count - a[1].count)
+      .map(([uri, info]) => ({ uri, label: info.label, count: info.count }));
 
-    const riskPositions = data.risks.map((r, i) => ({
-      risk: r,
-      x: riskX,
-      y: PAD.top + i * ROW_H + ROW_H / 2,
-    }));
+    const exposureSet = new Set<string>();
+    for (const r of data.risks) {
+      for (const org of r.exposedOrgs) {
+        exposureSet.add(`${r.uri}|${org.uri}`);
+      }
+    }
 
-    const orgSpacing = Math.max(ROW_H * 0.7, (data.risks.length * ROW_H) / Math.max(orgList.length, 1));
-    const orgPositions = orgList.map(([uri, info], i) => ({
-      uri,
-      label: info.label,
-      riskUris: info.risks,
-      x: orgX,
-      y: PAD.top + i * orgSpacing + orgSpacing / 2,
-    }));
-
-    const svgH = PAD.top + Math.max(data.risks.length * ROW_H, orgList.length * orgSpacing) + PAD.bottom;
-
-    return { riskPositions, orgPositions, svgH };
+    return { orgs, exposureSet };
   }, [data.risks]);
 
   if (data.isLoading) return <LoadingState />;
   if (data.error) return <LoadingState variant="error" message={data.error} />;
-  if (data.risks.length === 0 || !layout) {
+  if (data.risks.length === 0 || !matrix) {
     return (
       <div style={{
         display: "flex", alignItems: "center", justifyContent: "center",
@@ -121,172 +106,158 @@ export function TailRiskExposure({ onEntitySelect }: TailRiskExposureProps) {
     );
   }
 
-  const highlightedRiskUris = hovered
-    ? layout.orgPositions.find(o => o.uri === hovered)?.riskUris || (data.risks.find(r => r.uri === hovered) ? [hovered] : [])
-    : selectedRisk ? [selectedRisk.uri] : [];
-
-  const highlightedOrgUris = hovered
-    ? data.risks.find(r => r.uri === hovered)?.exposedOrgs.map(o => o.uri) || (layout.orgPositions.find(o => o.uri === hovered) ? [hovered] : [])
-    : selectedRisk ? selectedRisk.exposedOrgs.map(o => o.uri) : [];
+  const gridLeft = PAD.left + LABEL_W;
+  const svgW = gridLeft + matrix.orgs.length * COL_W + 20;
+  const svgH = PAD.top + data.risks.length * ROW_H + PAD.bottom;
 
   return (
     <div style={{ width: "100%", height: "100%", overflow: "hidden", background: theme.surface.base, display: "flex" }}>
       <div ref={setRef} style={{ flex: 1, overflow: "auto" }}>
-        <svg width={svgW} height={layout.svgH} style={{ display: "block" }}>
+        <svg width={Math.max(svgW, containerW - PAD.right)} height={svgH} style={{ display: "block" }}>
 
           {/* Title */}
           <text
-            x={svgW / 2} y={24}
+            x={PAD.left + LABEL_W / 2} y={24}
             textAnchor="middle" fill={theme.text.primary} fontSize={sz(14)}
             fontFamily="'IBM Plex Sans', sans-serif" fontWeight={600}
           >
-            Tail Risk Exposure
+            Tail Risk Exposure Matrix
           </text>
           <text
-            x={svgW / 2} y={42}
+            x={PAD.left + LABEL_W / 2} y={42}
             textAnchor="middle" fill={theme.text.hint} fontSize={sz(9)}
             fontFamily="'IBM Plex Mono', monospace"
           >
-            {data.risks.length} risk factors · Obsolescence, talent drain, infrastructure concentration
+            {data.risks.length} risks · {matrix.orgs.length} exposed entities
           </text>
 
-          {/* Links */}
-          {layout.riskPositions.map(({ risk, x: rx, y: ry }) =>
-            layout.orgPositions
-              .filter(o => o.riskUris.includes(risk.uri))
-              .map(org => {
-                const color = RISK_COLORS[risk.riskType] || "#6B7280";
-                const isActive = highlightedRiskUris.includes(risk.uri) || highlightedOrgUris.includes(org.uri);
-                const midX = rx + (org.x - rx) / 2;
-                return (
-                  <path
-                    key={`${risk.uri}-${org.uri}`}
-                    d={`M ${rx + RISK_R} ${ry} C ${midX} ${ry}, ${midX} ${org.y}, ${org.x - ORG_R} ${org.y}`}
-                    fill="none"
-                    stroke={color}
-                    strokeWidth={isActive ? 1.5 : 0.8}
-                    opacity={isActive ? 0.5 : 0.12}
-                    style={{ transition: "opacity 0.2s" }}
-                  />
-                );
-              })
-          )}
-
-          {/* Risk nodes */}
-          {layout.riskPositions.map(({ risk, x, y }) => {
-            const color = RISK_COLORS[risk.riskType] || "#6B7280";
-            const isActive = highlightedRiskUris.includes(risk.uri) || hovered === risk.uri;
-            const isSel = selectedRisk?.uri === risk.uri;
-
+          {/* Column headers (org names, rotated) */}
+          {matrix.orgs.map((org, ci) => {
+            const x = gridLeft + ci * COL_W + COL_W / 2;
+            const isHov = hoveredOrg === org.uri;
             return (
-              <g key={risk.uri}>
-                {isActive && (
-                  <circle cx={x} cy={y} r={RISK_R + 5}
-                    fill="none" stroke={color} strokeWidth={1} opacity={0.3}
-                  />
-                )}
-                <circle
-                  cx={x} cy={y} r={RISK_R}
-                  fill={`${color}${isActive ? "33" : "1a"}`}
-                  stroke={color} strokeWidth={isSel ? 2.5 : 1.5}
-                  style={{ cursor: "pointer", transition: "all 0.15s" }}
-                  onMouseEnter={() => setHovered(risk.uri)}
-                  onMouseLeave={() => setHovered(null)}
-                  onClick={() => setSelectedRisk(prev => prev?.uri === risk.uri ? null : risk)}
-                />
+              <g key={org.uri}>
                 <text
-                  x={x} y={y + 1}
-                  textAnchor="middle" dominantBaseline="central"
-                  fontSize={sz(12)}
-                  style={{ pointerEvents: "none" }}
-                >
-                  {RISK_ICONS[risk.riskType] || "●"}
-                </text>
-
-                {/* Risk label (below node) */}
-                <text
-                  x={x} y={y + RISK_R + 14}
-                  textAnchor="middle"
-                  fill={isActive ? theme.text.primary : theme.text.secondary}
-                  fontSize={sz(8)} fontWeight={isActive ? 600 : 400}
+                  x={x} y={PAD.top - 10}
+                  textAnchor="start"
+                  fill={isHov ? theme.text.primary : theme.text.subtle}
+                  fontSize={sz(8)} fontWeight={isHov ? 600 : 400}
                   fontFamily="'IBM Plex Sans', sans-serif"
-                  style={{ pointerEvents: "none" }}
+                  transform={`rotate(-55, ${x}, ${PAD.top - 10})`}
+                  style={{ cursor: onEntitySelect ? "pointer" : "default" }}
+                  onMouseEnter={() => setHoveredOrg(org.uri)}
+                  onMouseLeave={() => setHoveredOrg(null)}
+                  onClick={() => onEntitySelect?.(org.uri)}
                 >
-                  {risk.label.length > 30 ? risk.label.slice(0, 28) + "\u2026" : risk.label}
-                </text>
-
-                {/* Metric badge (below label) */}
-                {(risk.obsolescenceRate !== null || risk.amountUSD !== null) && (
-                  <text
-                    x={x} y={y + RISK_R + 26}
-                    textAnchor="middle"
-                    fill={color} fontSize={sz(7)} opacity={0.7}
-                    fontFamily="'IBM Plex Mono', monospace"
-                    style={{ pointerEvents: "none" }}
-                  >
-                    {risk.obsolescenceRate !== null ? `${risk.obsolescenceRate}%/yr` : ""}
-                    {risk.obsolescenceRate !== null && risk.amountUSD !== null ? " · " : ""}
-                    {risk.amountUSD !== null ? formatUSD(risk.amountUSD) : ""}
-                  </text>
-                )}
-
-                {/* Count badge */}
-                <text
-                  x={x + RISK_R + 6} y={y + 1}
-                  dominantBaseline="central"
-                  fill={color} fontSize={sz(8)} fontWeight={600}
-                  fontFamily="'IBM Plex Mono', monospace"
-                  style={{ pointerEvents: "none" }}
-                >
-                  {risk.exposedOrgs.length}
+                  {org.label.length > 24 ? org.label.slice(0, 22) + "\u2026" : org.label}
                 </text>
               </g>
             );
           })}
 
-          {/* Org nodes */}
-          {layout.orgPositions.map(org => {
-            const isActive = highlightedOrgUris.includes(org.uri) || hovered === org.uri;
-            const riskColors = org.riskUris.map(ru => {
-              const r = data.risks.find(rr => rr.uri === ru);
-              return r ? (RISK_COLORS[r.riskType] || "#6B7280") : "#6B7280";
-            });
-            const primaryColor = riskColors[0] || "#6B7280";
+          {/* Rows */}
+          {data.risks.map((risk, ri) => {
+            const y = PAD.top + ri * ROW_H + ROW_H / 2;
+            const color = RISK_COLORS[risk.riskType] || "#6B7280";
+            const isRiskHov = hoveredRisk === risk.uri;
+            const isSel = selectedRisk?.uri === risk.uri;
+            const isActive = isRiskHov || isSel;
 
             return (
-              <g key={org.uri}>
-                <circle
-                  cx={org.x} cy={org.y} r={isActive ? ORG_R + 2 : ORG_R}
-                  fill={`${primaryColor}${isActive ? "33" : "18"}`}
-                  stroke={primaryColor} strokeWidth={isActive ? 1.5 : 0.8}
-                  style={{ cursor: "pointer", transition: "all 0.15s" }}
-                  onMouseEnter={() => setHovered(org.uri)}
-                  onMouseLeave={() => setHovered(null)}
-                  onClick={() => onEntitySelect?.(org.uri)}
-                />
-                {org.riskUris.length > 1 && (
-                  <text
-                    x={org.x} y={org.y + 1}
-                    textAnchor="middle" dominantBaseline="central"
-                    fill={primaryColor} fontSize={sz(8)} fontWeight={600}
-                    fontFamily="'IBM Plex Mono', monospace"
-                    style={{ pointerEvents: "none" }}
-                  >
-                    {org.riskUris.length}
-                  </text>
+              <g key={risk.uri}>
+                {/* Row hover bg */}
+                {isActive && (
+                  <rect x={0} y={y - ROW_H / 2} width={svgW} height={ROW_H}
+                    fill={theme.text.primary} opacity={0.03} />
                 )}
+
+                {/* Risk label */}
                 <text
-                  x={org.x + ORG_R + 8} y={org.y + 1}
-                  dominantBaseline="central"
-                  fill={isActive ? theme.text.primary : theme.text.subtle}
-                  fontSize={sz(9)} fontWeight={isActive ? 500 : 400}
+                  x={PAD.left + LABEL_W - 12} y={y - 4}
+                  textAnchor="end" dominantBaseline="central"
+                  fill={isActive ? theme.text.primary : theme.text.secondary}
+                  fontSize={sz(9)} fontWeight={isActive ? 600 : 400}
                   fontFamily="'IBM Plex Sans', sans-serif"
-                  style={{ cursor: onEntitySelect ? "pointer" : "default", pointerEvents: "auto" }}
-                  onClick={() => onEntitySelect?.(org.uri)}
+                  style={{ cursor: "pointer" }}
+                  onMouseEnter={() => setHoveredRisk(risk.uri)}
+                  onMouseLeave={() => setHoveredRisk(null)}
+                  onClick={() => setSelectedRisk(prev => prev?.uri === risk.uri ? null : risk)}
                 >
-                  {org.label}
+                  {risk.label.length > 38 ? risk.label.slice(0, 36) + "\u2026" : risk.label}
                 </text>
+
+                {/* Risk type badge */}
+                <text
+                  x={PAD.left + LABEL_W - 12} y={y + 10}
+                  textAnchor="end"
+                  fill={color} fontSize={sz(7)} opacity={0.6}
+                  fontFamily="'IBM Plex Mono', monospace"
+                  style={{ pointerEvents: "none" }}
+                >
+                  {RISK_TYPE_LABELS[risk.riskType] || risk.riskType}
+                  {risk.obsolescenceRate !== null ? ` · ${risk.obsolescenceRate}%/yr` : ""}
+                  {risk.amountUSD !== null ? ` · ${formatUSD(risk.amountUSD)}` : ""}
+                </text>
+
+                {/* Cells */}
+                {matrix.orgs.map((org, ci) => {
+                  const cx = gridLeft + ci * COL_W + COL_W / 2;
+                  const exposed = matrix.exposureSet.has(`${risk.uri}|${org.uri}`);
+                  const isOrgHov = hoveredOrg === org.uri;
+                  const cellActive = isActive || isOrgHov;
+
+                  if (!exposed) {
+                    return (
+                      <circle
+                        key={org.uri}
+                        cx={cx} cy={y} r={2}
+                        fill={theme.border.default} opacity={cellActive ? 0.3 : 0.15}
+                      />
+                    );
+                  }
+
+                  const orgData = risk.exposedOrgs.find(o => o.uri === org.uri);
+                  const rel = orgData?.relationship || "vulnerable";
+                  const fillOpacity = cellActive ? "55" : "33";
+
+                  return (
+                    <g key={org.uri}>
+                      <circle
+                        cx={cx} cy={y} r={CELL_R}
+                        fill={`${color}${fillOpacity}`}
+                        stroke={color}
+                        strokeWidth={cellActive ? 1.5 : 0.8}
+                        strokeDasharray={rel === "invested" ? "3 2" : undefined}
+                        style={{ cursor: "pointer", transition: "all 0.15s" }}
+                        onMouseEnter={() => { setHoveredRisk(risk.uri); setHoveredOrg(org.uri); }}
+                        onMouseLeave={() => { setHoveredRisk(null); setHoveredOrg(null); }}
+                        onClick={() => setSelectedRisk(risk)}
+                      />
+                      <text
+                        x={cx} y={y + 1}
+                        textAnchor="middle" dominantBaseline="central"
+                        fill={color} fontSize={sz(6)}
+                        fontFamily="'IBM Plex Mono', monospace" fontWeight={600}
+                        style={{ pointerEvents: "none" }}
+                      >
+                        {rel === "invested" ? "INV" : rel === "impacted" ? "IMP" : "VUL"}
+                      </text>
+                    </g>
+                  );
+                })}
               </g>
+            );
+          })}
+
+          {/* Column highlight lines */}
+          {hoveredOrg && matrix.orgs.map((org, ci) => {
+            if (org.uri !== hoveredOrg) return null;
+            const cx = gridLeft + ci * COL_W + COL_W / 2;
+            return (
+              <line key="col-hl"
+                x1={cx} y1={PAD.top} x2={cx} y2={PAD.top + data.risks.length * ROW_H}
+                stroke={theme.text.primary} strokeWidth={1} opacity={0.06}
+              />
             );
           })}
 
@@ -295,7 +266,7 @@ export function TailRiskExposure({ onEntitySelect }: TailRiskExposureProps) {
 
       {/* Side panel */}
       <div style={{
-        width: panelW,
+        width: PAD.right,
         flexShrink: 0,
         borderLeft: `1px solid ${theme.border.default}`,
         overflowY: "auto",
@@ -308,7 +279,7 @@ export function TailRiskExposure({ onEntitySelect }: TailRiskExposureProps) {
               fontSize: sz(9), fontFamily: "'IBM Plex Mono', monospace",
               color: RISK_COLORS[selectedRisk.riskType], letterSpacing: "0.08em", marginBottom: 4,
             }}>
-              {selectedRisk.riskType.toUpperCase().replace(/-/g, " ")}
+              {(RISK_TYPE_LABELS[selectedRisk.riskType] || selectedRisk.riskType).toUpperCase()}
             </div>
             <div style={{
               fontSize: sz(12), fontFamily: "'IBM Plex Sans', sans-serif",
@@ -328,7 +299,6 @@ export function TailRiskExposure({ onEntitySelect }: TailRiskExposureProps) {
               </div>
             )}
 
-            {/* Metrics */}
             <div style={{ display: "flex", gap: 8, marginBottom: 16, flexWrap: "wrap" }}>
               {selectedRisk.obsolescenceRate !== null && (
                 <div style={{
@@ -373,10 +343,10 @@ export function TailRiskExposure({ onEntitySelect }: TailRiskExposureProps) {
                 style={{
                   padding: "5px 8px", marginBottom: 2, borderRadius: 4,
                   cursor: "pointer",
-                  background: hovered === org.uri ? `${theme.text.primary}08` : "transparent",
+                  background: hoveredOrg === org.uri ? `${theme.text.primary}08` : "transparent",
                 }}
-                onMouseEnter={() => setHovered(org.uri)}
-                onMouseLeave={() => setHovered(null)}
+                onMouseEnter={() => setHoveredOrg(org.uri)}
+                onMouseLeave={() => setHoveredOrg(null)}
                 onClick={() => onEntitySelect?.(org.uri)}
               >
                 <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
@@ -403,69 +373,64 @@ export function TailRiskExposure({ onEntitySelect }: TailRiskExposureProps) {
               fontSize: sz(9), fontFamily: "'IBM Plex Mono', monospace",
               color: theme.text.hint, letterSpacing: "0.08em", marginBottom: 12,
             }}>
-              RISK FACTORS
+              LEGEND
             </div>
-            {data.risks.map(r => {
-              const color = RISK_COLORS[r.riskType];
-              return (
-                <div
-                  key={r.uri}
-                  style={{
-                    padding: "6px 8px", marginBottom: 2, borderRadius: 4,
-                    cursor: "pointer",
-                    background: hovered === r.uri ? `${theme.text.primary}08` : "transparent",
-                  }}
-                  onMouseEnter={() => setHovered(r.uri)}
-                  onMouseLeave={() => setHovered(null)}
-                  onClick={() => setSelectedRisk(r)}
-                >
-                  <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-                    <span style={{ fontSize: sz(10) }}>{RISK_ICONS[r.riskType]}</span>
-                    <span style={{
-                      fontSize: sz(9), fontFamily: "'IBM Plex Sans', sans-serif",
-                      color: theme.text.secondary, flex: 1,
-                    }}>
-                      {r.label.length > 30 ? r.label.slice(0, 28) + "\u2026" : r.label}
-                    </span>
-                    <span style={{
-                      fontSize: sz(8), fontFamily: "'IBM Plex Mono', monospace",
-                      color, flexShrink: 0,
-                    }}>
-                      {r.exposedOrgs.length}
-                    </span>
-                  </div>
+            {[
+              { code: "VUL", label: "Vulnerable to risk", style: "solid" },
+              { code: "IMP", label: "Impacted by macro factor", style: "solid" },
+              { code: "INV", label: "Invested / financially exposed", style: "dashed" },
+            ].map(item => (
+              <div key={item.code} style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}>
+                <div style={{
+                  width: 28, height: 28, borderRadius: "50%", display: "flex",
+                  alignItems: "center", justifyContent: "center",
+                  background: "#6B728022", border: `1px ${item.style === "dashed" ? "dashed" : "solid"} #6B728066`,
+                  fontSize: sz(6), fontFamily: "'IBM Plex Mono', monospace",
+                  color: "#6B7280", fontWeight: 600,
+                }}>
+                  {item.code}
                 </div>
-              );
-            })}
-
-            {/* Legend */}
-            <div style={{
-              marginTop: 16, padding: "10px 8px",
-              borderTop: `1px solid ${theme.border.default}`,
-            }}>
-              <div style={{
-                fontSize: sz(8), fontFamily: "'IBM Plex Mono', monospace",
-                color: theme.text.hint, letterSpacing: "0.08em", marginBottom: 8,
-              }}>
-                RISK TYPES
+                <span style={{
+                  fontSize: sz(9), fontFamily: "'IBM Plex Sans', sans-serif",
+                  color: theme.text.subtle,
+                }}>
+                  {item.label}
+                </span>
               </div>
-              {[
-                { icon: "⏳", label: "Hardware Obsolescence", color: "#F97316" },
-                { icon: "💰", label: "Cost of Capital", color: "#EF4444" },
-                { icon: "🌊", label: "Macro Factor", color: "#A855F7" },
-                { icon: "⚡", label: "Grid Reliability", color: "#F59E0B" },
-                { icon: "⚠", label: "Single Point of Failure", color: "#F97316" },
-              ].map(z => (
-                <div key={z.label} style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 4 }}>
-                  <span style={{ fontSize: sz(9), width: 16, textAlign: "center" }}>{z.icon}</span>
+            ))}
+
+            <div style={{
+              fontSize: sz(9), fontFamily: "'IBM Plex Mono', monospace",
+              color: theme.text.hint, letterSpacing: "0.08em", marginTop: 16, marginBottom: 8,
+            }}>
+              RISK TYPES
+            </div>
+            {Object.entries(RISK_TYPE_LABELS)
+              .filter(([key]) => data.risks.some(r => r.riskType === key))
+              .map(([key, label]) => (
+                <div key={key} style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 4 }}>
+                  <div style={{
+                    width: 8, height: 8, borderRadius: "50%",
+                    background: (RISK_COLORS[key] || "#6B7280") + "55",
+                    border: `1px solid ${RISK_COLORS[key] || "#6B7280"}`,
+                    flexShrink: 0,
+                  }} />
                   <span style={{
                     fontSize: sz(8), fontFamily: "'IBM Plex Sans', sans-serif",
                     color: theme.text.subtle,
                   }}>
-                    {z.label}
+                    {label}
                   </span>
                 </div>
               ))}
+
+            <div style={{
+              marginTop: 16, padding: "8px 0",
+              borderTop: `1px solid ${theme.border.default}`,
+              fontSize: sz(8), fontFamily: "'IBM Plex Sans', sans-serif",
+              color: theme.text.faint, lineHeight: 1.5,
+            }}>
+              Click a row to see risk details. Click a column header to navigate to that entity.
             </div>
           </div>
         )}
