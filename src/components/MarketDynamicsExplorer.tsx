@@ -9,8 +9,13 @@ import { CascadePanel } from "./CascadePanel";
 import { CascadeFlowCanvas } from "./CascadeFlowCanvas";
 import { FinancialTensionChart } from "./FinancialTensionChart";
 import { CircularFlowSankey } from "./CircularFlowSankey";
+import { PowerDemandMap } from "./PowerDemandMap";
+import { EnterpriseDeathValley } from "./EnterpriseDeathValley";
+import { SupplyChainChokepoints } from "./SupplyChainChokepoints";
+import { CompetitiveLandscape } from "./CompetitiveLandscape";
+import { TailRiskExposure } from "./TailRiskExposure";
 
-type ViewMode = "graph" | "graph3d" | "pressure" | "cascade" | "tension" | "circular";
+type ViewMode = "graph" | "graph3d" | "pressure" | "cascade" | "tension" | "circular" | "power" | "deathvalley" | "supplychain" | "landscape" | "tailrisk";
 
 interface MarketDynamicsExplorerProps {
   startUri?: string;
@@ -164,6 +169,21 @@ export function MarketDynamicsExplorer({ startUri }: MarketDynamicsExplorerProps
           <button onClick={() => setMode("circular")} style={modeButtonStyle(mode === "circular", "#818CF8")}>
             Circular
           </button>
+          <button onClick={() => setMode("power")} style={modeButtonStyle(mode === "power", "#F59E0B")}>
+            Power
+          </button>
+          <button onClick={() => setMode("deathvalley")} style={modeButtonStyle(mode === "deathvalley", "#EF4444")}>
+            Death Valley
+          </button>
+          <button onClick={() => setMode("supplychain")} style={modeButtonStyle(mode === "supplychain", "#F97316")}>
+            Supply Chain
+          </button>
+          <button onClick={() => setMode("landscape")} style={modeButtonStyle(mode === "landscape", "#3B82F6")}>
+            Landscape
+          </button>
+          <button onClick={() => setMode("tailrisk")} style={modeButtonStyle(mode === "tailrisk", "#F97316")}>
+            Tail Risk
+          </button>
         </div>
 
         <div style={{ width: 1, height: 20, background: theme.border.default, margin: "0 4px" }} />
@@ -238,7 +258,7 @@ export function MarketDynamicsExplorer({ startUri }: MarketDynamicsExplorerProps
           </>
         )}
 
-        {(mode === "pressure" || mode === "tension" || mode === "circular") && <div style={{ flex: 1 }} />}
+        {(mode === "pressure" || mode === "tension" || mode === "circular" || mode === "power" || mode === "deathvalley" || mode === "supplychain" || mode === "landscape" || mode === "tailrisk") && <div style={{ flex: 1 }} />}
       </div>
 
       {/* Content */}
@@ -295,6 +315,41 @@ export function MarketDynamicsExplorer({ startUri }: MarketDynamicsExplorerProps
             </div>
           )}
         </div>
+      ) : mode === "tailrisk" ? (
+        <TailRiskExposure
+          onEntitySelect={(uri) => {
+            setMode("graph");
+            state.handleNodeNavigate(uri);
+          }}
+        />
+      ) : mode === "landscape" ? (
+        <CompetitiveLandscape
+          onOrgSelect={(uri) => {
+            setMode("graph");
+            state.handleNodeNavigate(uri);
+          }}
+        />
+      ) : mode === "supplychain" ? (
+        <SupplyChainChokepoints
+          onEntitySelect={(uri) => {
+            setMode("graph");
+            state.handleNodeNavigate(uri);
+          }}
+        />
+      ) : mode === "deathvalley" ? (
+        <EnterpriseDeathValley
+          onAppSelect={(uri) => {
+            setMode("graph");
+            state.handleNodeNavigate(uri);
+          }}
+        />
+      ) : mode === "power" ? (
+        <PowerDemandMap
+          onClusterSelect={(uri) => {
+            setMode("graph");
+            state.handleNodeNavigate(uri);
+          }}
+        />
       ) : mode === "circular" ? (
         <CircularFlowSankey />
       ) : mode === "tension" ? (
