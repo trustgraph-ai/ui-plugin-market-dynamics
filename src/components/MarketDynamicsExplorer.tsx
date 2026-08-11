@@ -1,5 +1,5 @@
 import { useState, useCallback } from "react";
-import { RawGraphCanvas, RawGraphCanvas3D, RawNodeDetailPanel, RawNodeSearch, SplitPane, LoadingState, useTheme, Button } from "@trustgraph/trustkit";
+import { RawGraphCanvas, RawGraphCanvas3D, RawNodeDetailPanel, RawNodeSearch, SplitPane, LoadingState, useTheme, Button, PageGuidance, GuidanceSlot } from "@trustgraph/trustkit";
 import type { RawNode } from "@trustgraph/trustkit";
 import { useMarketDynamicsState } from "../hooks/useMarketDynamicsState";
 import { useCascadeData } from "../hooks/useCascadeData";
@@ -131,6 +131,7 @@ export function MarketDynamicsExplorer({ startUri }: MarketDynamicsExplorerProps
   );
 
   return (
+    <PageGuidance pageKey="market-dynamics">
     <div style={{ display: "flex", flexDirection: "column", height: "var(--page-height)" }}>
       {/* Toolbar */}
       <div style={{
@@ -214,6 +215,10 @@ export function MarketDynamicsExplorer({ startUri }: MarketDynamicsExplorerProps
         )}
 
         {(mode === "pressure" || mode === "tension" || mode === "circular" || mode === "power" || mode === "deathvalley" || mode === "supplychain" || mode === "landscape" || mode === "tailrisk" || mode === "venture") && <div style={{ flex: 1 }} />}
+      </div>
+
+      <div style={{ padding: "0 28px", position: "relative", zIndex: 100 }}>
+        <GuidanceSlot id="welcome" buttonOffset={{ top: 4, left: 0 }} />
       </div>
 
       {/* Content */}
@@ -330,5 +335,6 @@ export function MarketDynamicsExplorer({ startUri }: MarketDynamicsExplorerProps
         />
       )}
     </div>
+    </PageGuidance>
   );
 }
