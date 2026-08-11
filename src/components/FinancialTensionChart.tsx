@@ -104,7 +104,7 @@ export function FinancialTensionChart({ onOrgSelect }: FinancialTensionChartProp
           x={chart.centerX - chart.halfW / 2} y={20}
           textAnchor="middle"
           fill={capexColor} fontSize={sz(9)}
-          fontFamily="'IBM Plex Mono', monospace"
+          fontFamily={theme.font.mono}
           style={{ letterSpacing: "0.08em" }}
         >
           CAPITAL EXPENDITURE
@@ -113,7 +113,7 @@ export function FinancialTensionChart({ onOrgSelect }: FinancialTensionChartProp
           x={chart.centerX + chart.halfW / 2} y={20}
           textAnchor="middle"
           fill={revenueColor} fontSize={sz(9)}
-          fontFamily="'IBM Plex Mono', monospace"
+          fontFamily={theme.font.mono}
           style={{ letterSpacing: "0.08em" }}
         >
           REVENUE
@@ -122,7 +122,7 @@ export function FinancialTensionChart({ onOrgSelect }: FinancialTensionChartProp
           x={chart.centerX} y={38}
           textAnchor="middle"
           fill={theme.text.hint} fontSize={sz(8)}
-          fontFamily="'IBM Plex Mono', monospace"
+          fontFamily={theme.font.mono}
         >
           {"← spending | earnings →"}
         </text>
@@ -130,7 +130,7 @@ export function FinancialTensionChart({ onOrgSelect }: FinancialTensionChartProp
           x={containerW - PAD_X - GAP_LABEL_W / 2} y={38}
           textAnchor="middle"
           fill={theme.text.hint} fontSize={sz(8)}
-          fontFamily="'IBM Plex Mono', monospace"
+          fontFamily={theme.font.mono}
         >
           GAP
         </text>
@@ -174,7 +174,7 @@ export function FinancialTensionChart({ onOrgSelect }: FinancialTensionChartProp
                 textAnchor="end" dominantBaseline="central"
                 fill={isHovered ? theme.text.primary : theme.text.secondary}
                 fontSize={sz(11)}
-                fontFamily="'IBM Plex Sans', sans-serif"
+                fontFamily={theme.font.sans}
                 fontWeight={isHovered || isExpanded ? 600 : 400}
                 style={{ cursor: onOrgSelect ? "pointer" : "default" }}
                 onClick={(e) => {
@@ -202,7 +202,7 @@ export function FinancialTensionChart({ onOrgSelect }: FinancialTensionChartProp
                   x={chart.centerX - capexW + 10} y={y + ROW_H / 2}
                   dominantBaseline="central"
                   fill={capexColor} fontSize={sz(9)}
-                  fontFamily="'IBM Plex Mono', monospace"
+                  fontFamily={theme.font.mono}
                   style={{ pointerEvents: "none" }}
                 >
                   {formatUSD(org.totalCapex)}
@@ -240,7 +240,7 @@ export function FinancialTensionChart({ onOrgSelect }: FinancialTensionChartProp
                   x={chart.centerX + revenueW - 10} y={y + ROW_H / 2}
                   textAnchor="end" dominantBaseline="central"
                   fill={revenueColor} fontSize={sz(9)}
-                  fontFamily="'IBM Plex Mono', monospace"
+                  fontFamily={theme.font.mono}
                   style={{ pointerEvents: "none" }}
                 >
                   {formatUSD(org.totalRevenue)}
@@ -253,7 +253,7 @@ export function FinancialTensionChart({ onOrgSelect }: FinancialTensionChartProp
                 textAnchor="end" dominantBaseline="central"
                 fill={org.gap < 0 ? capexColor : revenueColor}
                 fontSize={sz(10)}
-                fontFamily="'IBM Plex Mono', monospace"
+                fontFamily={theme.font.mono}
                 fontWeight={600}
                 opacity={isHovered ? 1 : 0.7}
                 style={{ pointerEvents: "none" }}
@@ -276,7 +276,7 @@ export function FinancialTensionChart({ onOrgSelect }: FinancialTensionChartProp
                       x={PAD_X + 30} y={my + 8}
                       dominantBaseline="central"
                       fill={theme.text.subtle} fontSize={sz(9)}
-                      fontFamily="'IBM Plex Sans', sans-serif"
+                      fontFamily={theme.font.sans}
                     >
                       {m.label.length > 55 ? m.label.slice(0, 53) + "\u2026" : m.label}
                     </text>
@@ -284,7 +284,7 @@ export function FinancialTensionChart({ onOrgSelect }: FinancialTensionChartProp
                       x={containerW - PAD_X - 8} y={my + 8}
                       textAnchor="end" dominantBaseline="central"
                       fill={mColor} fontSize={sz(9)}
-                      fontFamily="'IBM Plex Mono', monospace"
+                      fontFamily={theme.font.mono}
                     >
                       {formatUSD(m.amountUSD)}
                       {m.fiscalPeriod ? ` (${m.fiscalPeriod})` : ""}
@@ -300,23 +300,23 @@ export function FinancialTensionChart({ onOrgSelect }: FinancialTensionChartProp
         <g transform={`translate(${PAD_X}, ${chart.svgH - PAD_BOTTOM + 14})`}>
           <rect x={0} y={0} width={10} height={10} rx={2} fill={capexColor + "50"} />
           <text x={14} y={9} fill={theme.text.hint} fontSize={sz(8)}
-            fontFamily="'IBM Plex Mono', monospace">
+            fontFamily={theme.font.mono}>
             CapEx / Commitments
           </text>
           <rect x={150} y={0} width={10} height={10} rx={2} fill={revenueColor + "50"} />
           <text x={164} y={9} fill={theme.text.hint} fontSize={sz(8)}
-            fontFamily="'IBM Plex Mono', monospace">
+            fontFamily={theme.font.mono}>
             Revenue
           </text>
           <rect x={260} y={0} width={10} height={10} rx={2}
             fill={circularColor + "30"} stroke={circularColor + "44"}
             strokeWidth={1} strokeDasharray="4 3" />
           <text x={274} y={9} fill={theme.text.hint} fontSize={sz(8)}
-            fontFamily="'IBM Plex Mono', monospace">
+            fontFamily={theme.font.mono}>
             Circular Deals
           </text>
           <text x={400} y={9} fill={theme.text.faint} fontSize={sz(8)}
-            fontFamily="'IBM Plex Mono', monospace">
+            fontFamily={theme.font.mono}>
             Click row to expand details
           </text>
         </g>

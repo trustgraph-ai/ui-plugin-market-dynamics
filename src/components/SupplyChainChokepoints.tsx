@@ -1,5 +1,5 @@
 import { useMemo, useState, useCallback, useRef, useEffect } from "react";
-import { useTheme, LoadingState } from "@trustgraph/trustkit";
+import { useTheme, LoadingState, Button } from "@trustgraph/trustkit";
 import { useSupplyChainData } from "../hooks/useSupplyChainData";
 import type { Chokepoint, Dependent } from "../hooks/useSupplyChainData";
 
@@ -118,14 +118,14 @@ export function SupplyChainChokepoints({ onEntitySelect }: SupplyChainChokepoint
           <text
             x={chartW / 2} y={24}
             textAnchor="middle" fill={theme.text.primary} fontSize={sz(14)}
-            fontFamily="'IBM Plex Sans', sans-serif" fontWeight={600}
+            fontFamily={theme.font.sans} fontWeight={600}
           >
             Supply Chain Chokepoints
           </text>
           <text
             x={chartW / 2} y={42}
             textAnchor="middle" fill={theme.text.hint} fontSize={sz(9)}
-            fontFamily="'IBM Plex Mono', monospace"
+            fontFamily={theme.font.mono}
           >
             {data.chokepoints.length} chokepoints · {data.chokepoints.reduce((s, c) => s + c.dependents.length, 0)} dependencies
           </text>
@@ -180,7 +180,7 @@ export function SupplyChainChokepoints({ onEntitySelect }: SupplyChainChokepoint
                   x={cx} y={cy - 3}
                   textAnchor="middle" dominantBaseline="central"
                   fill={color} fontSize={sz(14)} fontWeight={700}
-                  fontFamily="'IBM Plex Mono', monospace"
+                  fontFamily={theme.font.mono}
                   style={{ pointerEvents: "none" }}
                 >
                   {cp.dependents.length}
@@ -191,7 +191,7 @@ export function SupplyChainChokepoints({ onEntitySelect }: SupplyChainChokepoint
                   x={cx} y={cy + HUB_R + 14}
                   textAnchor="middle" fill={isActive ? theme.text.primary : theme.text.secondary}
                   fontSize={sz(9)} fontWeight={500}
-                  fontFamily="'IBM Plex Sans', sans-serif"
+                  fontFamily={theme.font.sans}
                   style={{ pointerEvents: "none" }}
                 >
                   {cp.label.length > 28 ? cp.label.slice(0, 26) + "\u2026" : cp.label}
@@ -202,7 +202,7 @@ export function SupplyChainChokepoints({ onEntitySelect }: SupplyChainChokepoint
                   x={cx} y={cy + HUB_R + 26}
                   textAnchor="middle" fill={color} opacity={0.6}
                   fontSize={sz(7)}
-                  fontFamily="'IBM Plex Mono', monospace"
+                  fontFamily={theme.font.mono}
                   style={{ letterSpacing: "0.08em", pointerEvents: "none" }}
                 >
                   {TYPE_LABELS[cp.type]?.toUpperCase()}
@@ -236,7 +236,7 @@ export function SupplyChainChokepoints({ onEntitySelect }: SupplyChainChokepoint
                           x={x} y={y + 1}
                           textAnchor="middle" dominantBaseline="central"
                           fill={concColor} fontSize={sz(7)} fontWeight={600}
-                          fontFamily="'IBM Plex Mono', monospace"
+                          fontFamily={theme.font.mono}
                           style={{ pointerEvents: "none" }}
                         >
                           {d.concentration}%
@@ -247,7 +247,7 @@ export function SupplyChainChokepoints({ onEntitySelect }: SupplyChainChokepoint
                           x={x} y={y - DEP_R - 6}
                           textAnchor="middle" fill={theme.text.primary}
                           fontSize={sz(8)}
-                          fontFamily="'IBM Plex Sans', sans-serif"
+                          fontFamily={theme.font.sans}
                           style={{ pointerEvents: "none" }}
                         >
                           {d.label}
@@ -275,13 +275,13 @@ export function SupplyChainChokepoints({ onEntitySelect }: SupplyChainChokepoint
         {selected ? (
           <div>
             <div style={{
-              fontSize: sz(9), fontFamily: "'IBM Plex Mono', monospace",
+              fontSize: sz(9), fontFamily: theme.font.mono,
               color: TYPE_COLORS[selected.type], letterSpacing: "0.08em", marginBottom: 4,
             }}>
               {TYPE_LABELS[selected.type]?.toUpperCase()}
             </div>
             <div style={{
-              fontSize: sz(13), fontFamily: "'IBM Plex Sans', sans-serif",
+              fontSize: sz(13), fontFamily: theme.font.sans,
               color: theme.text.primary, fontWeight: 600, marginBottom: 4,
               cursor: onEntitySelect ? "pointer" : "default",
             }}
@@ -290,7 +290,7 @@ export function SupplyChainChokepoints({ onEntitySelect }: SupplyChainChokepoint
               {selected.label}
             </div>
             <div style={{
-              fontSize: sz(10), fontFamily: "'IBM Plex Mono', monospace",
+              fontSize: sz(10), fontFamily: theme.font.mono,
               color: theme.text.hint, marginBottom: 16,
             }}>
               {selected.dependents.length} dependent entities
@@ -303,7 +303,7 @@ export function SupplyChainChokepoints({ onEntitySelect }: SupplyChainChokepoint
                 border: `1px solid ${theme.border.default}`,
               }}>
                 <div style={{
-                  fontSize: sz(11), fontFamily: "'IBM Plex Sans', sans-serif",
+                  fontSize: sz(11), fontFamily: theme.font.sans,
                   color: theme.text.primary, fontWeight: 500, marginBottom: 6,
                   cursor: onEntitySelect ? "pointer" : "default",
                 }}
@@ -313,7 +313,7 @@ export function SupplyChainChokepoints({ onEntitySelect }: SupplyChainChokepoint
                 </div>
                 <div style={{ display: "flex", gap: 8, marginBottom: 6 }}>
                   <div style={{
-                    fontSize: sz(8), fontFamily: "'IBM Plex Mono', monospace",
+                    fontSize: sz(8), fontFamily: theme.font.mono,
                     color: theme.text.hint, padding: "2px 6px", borderRadius: 4,
                     background: `${theme.text.primary}08`,
                   }}>
@@ -321,7 +321,7 @@ export function SupplyChainChokepoints({ onEntitySelect }: SupplyChainChokepoint
                   </div>
                   {detail.concentration > 0 && (
                     <div style={{
-                      fontSize: sz(8), fontFamily: "'IBM Plex Mono', monospace",
+                      fontSize: sz(8), fontFamily: theme.font.mono,
                       color: detail.concentration >= 70 ? "#EF4444" : detail.concentration >= 40 ? "#F59E0B" : "#10B981",
                       padding: "2px 6px", borderRadius: 4,
                       background: `${detail.concentration >= 70 ? "#EF4444" : "#F59E0B"}11`,
@@ -331,24 +331,15 @@ export function SupplyChainChokepoints({ onEntitySelect }: SupplyChainChokepoint
                   )}
                 </div>
                 {onEntitySelect && (
-                  <button
-                    onClick={() => onEntitySelect(detail.uri)}
-                    style={{
-                      marginTop: 4, width: "100%", padding: "5px 10px",
-                      borderRadius: 6, border: `1px solid ${theme.border.default}`,
-                      background: "transparent", color: theme.palette.cyan,
-                      fontSize: sz(9), fontFamily: "'IBM Plex Mono', monospace",
-                      cursor: "pointer",
-                    }}
-                  >
+                  <Button size="sm" color={theme.palette.cyan} onClick={() => onEntitySelect(detail.uri)} style={{ marginTop: 4, width: "100%" }}>
                     View in Graph →
-                  </button>
+                  </Button>
                 )}
               </div>
             )}
 
             <div style={{
-              fontSize: sz(8), fontFamily: "'IBM Plex Mono', monospace",
+              fontSize: sz(8), fontFamily: theme.font.mono,
               color: theme.text.hint, letterSpacing: "0.08em", marginBottom: 8,
             }}>
               DEPENDENTS
@@ -377,14 +368,14 @@ export function SupplyChainChokepoints({ onEntitySelect }: SupplyChainChokepoint
                       flexShrink: 0,
                     }} />
                     <span style={{
-                      fontSize: sz(9), fontFamily: "'IBM Plex Sans', sans-serif",
+                      fontSize: sz(9), fontFamily: theme.font.sans,
                       color: theme.text.secondary, flex: 1,
                     }}>
                       {d.label}
                     </span>
                     {d.concentration > 0 && (
                       <span style={{
-                        fontSize: sz(8), fontFamily: "'IBM Plex Mono', monospace",
+                        fontSize: sz(8), fontFamily: theme.font.mono,
                         color: concColor, flexShrink: 0,
                       }}>
                         {d.concentration}%
@@ -398,7 +389,7 @@ export function SupplyChainChokepoints({ onEntitySelect }: SupplyChainChokepoint
         ) : (
           <div>
             <div style={{
-              fontSize: sz(9), fontFamily: "'IBM Plex Mono', monospace",
+              fontSize: sz(9), fontFamily: theme.font.mono,
               color: theme.text.hint, letterSpacing: "0.08em", marginBottom: 12,
             }}>
               CHOKEPOINTS
@@ -424,13 +415,13 @@ export function SupplyChainChokepoints({ onEntitySelect }: SupplyChainChokepoint
                       flexShrink: 0,
                     }} />
                     <span style={{
-                      fontSize: sz(10), fontFamily: "'IBM Plex Sans', sans-serif",
+                      fontSize: sz(10), fontFamily: theme.font.sans,
                       color: theme.text.secondary, flex: 1,
                     }}>
                       {cp.label}
                     </span>
                     <span style={{
-                      fontSize: sz(9), fontFamily: "'IBM Plex Mono', monospace",
+                      fontSize: sz(9), fontFamily: theme.font.mono,
                       color: theme.text.hint, flexShrink: 0,
                     }}>
                       {cp.dependents.length}
@@ -446,7 +437,7 @@ export function SupplyChainChokepoints({ onEntitySelect }: SupplyChainChokepoint
               borderTop: `1px solid ${theme.border.default}`,
             }}>
               <div style={{
-                fontSize: sz(8), fontFamily: "'IBM Plex Mono', monospace",
+                fontSize: sz(8), fontFamily: theme.font.mono,
                 color: theme.text.hint, letterSpacing: "0.08em", marginBottom: 8,
               }}>
                 CHOKEPOINT TYPE
@@ -459,7 +450,7 @@ export function SupplyChainChokepoints({ onEntitySelect }: SupplyChainChokepoint
                     flexShrink: 0,
                   }} />
                   <span style={{
-                    fontSize: sz(8), fontFamily: "'IBM Plex Sans', sans-serif",
+                    fontSize: sz(8), fontFamily: theme.font.sans,
                     color: theme.text.subtle,
                   }}>
                     {label}
@@ -468,7 +459,7 @@ export function SupplyChainChokepoints({ onEntitySelect }: SupplyChainChokepoint
               ))}
 
               <div style={{
-                fontSize: sz(8), fontFamily: "'IBM Plex Mono', monospace",
+                fontSize: sz(8), fontFamily: theme.font.mono,
                 color: theme.text.hint, letterSpacing: "0.08em", marginTop: 12, marginBottom: 8,
               }}>
                 CONCENTRATION
@@ -485,7 +476,7 @@ export function SupplyChainChokepoints({ onEntitySelect }: SupplyChainChokepoint
                     flexShrink: 0,
                   }} />
                   <span style={{
-                    fontSize: sz(8), fontFamily: "'IBM Plex Sans', sans-serif",
+                    fontSize: sz(8), fontFamily: theme.font.sans,
                     color: theme.text.subtle,
                   }}>
                     {z.label}

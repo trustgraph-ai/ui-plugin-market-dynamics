@@ -1,5 +1,5 @@
 import { useMemo, useState, useCallback, useRef, useEffect } from "react";
-import { useTheme, LoadingState } from "@trustgraph/trustkit";
+import { useTheme, LoadingState, Button } from "@trustgraph/trustkit";
 import { useEnterpriseROIData } from "../hooks/useEnterpriseROIData";
 import type { EnterpriseApp } from "../hooks/useEnterpriseROIData";
 
@@ -100,7 +100,7 @@ export function EnterpriseDeathValley({ onAppSelect }: EnterpriseDeathValleyProp
         <text
           x={PAD.left + (deathZoneX - PAD.left) / 2} y={deathZoneY + 18}
           textAnchor="middle" fill="#EF444455" fontSize={sz(9)}
-          fontFamily="'IBM Plex Mono', monospace"
+          fontFamily={theme.font.mono}
           style={{ letterSpacing: "0.1em" }}
         >
           DEATH VALLEY
@@ -115,7 +115,7 @@ export function EnterpriseDeathValley({ onAppSelect }: EnterpriseDeathValleyProp
         <text
           x={thriveZoneX + thriveZoneW / 2} y={PAD.top + 18}
           textAnchor="middle" fill="#10B98155" fontSize={sz(9)}
-          fontFamily="'IBM Plex Mono', monospace"
+          fontFamily={theme.font.mono}
           style={{ letterSpacing: "0.1em" }}
         >
           PRODUCTION SCALE
@@ -132,7 +132,7 @@ export function EnterpriseDeathValley({ onAppSelect }: EnterpriseDeathValleyProp
             <text
               x={layout.xScale(v)} y={PAD.top + chartH + 20}
               textAnchor="middle" fill={theme.text.hint} fontSize={sz(8)}
-              fontFamily="'IBM Plex Mono', monospace"
+              fontFamily={theme.font.mono}
             >
               {pct(v)}
             </text>
@@ -148,7 +148,7 @@ export function EnterpriseDeathValley({ onAppSelect }: EnterpriseDeathValleyProp
             <text
               x={PAD.left - 8} y={layout.yScale(v) + 3}
               textAnchor="end" fill={theme.text.hint} fontSize={sz(8)}
-              fontFamily="'IBM Plex Mono', monospace"
+              fontFamily={theme.font.mono}
             >
               {pct(v)}
             </text>
@@ -159,14 +159,14 @@ export function EnterpriseDeathValley({ onAppSelect }: EnterpriseDeathValleyProp
         <text
           x={PAD.left + chartW / 2} y={PAD.top + chartH + 45}
           textAnchor="middle" fill={theme.text.subtle} fontSize={sz(10)}
-          fontFamily="'IBM Plex Mono', monospace"
+          fontFamily={theme.font.mono}
         >
           Pilot → Production Conversion Rate
         </text>
         <text
           x={16} y={PAD.top + chartH / 2}
           textAnchor="middle" fill={theme.text.subtle} fontSize={sz(10)}
-          fontFamily="'IBM Plex Mono', monospace"
+          fontFamily={theme.font.mono}
           transform={`rotate(-90, 16, ${PAD.top + chartH / 2})`}
         >
           Monthly Active User Churn
@@ -176,14 +176,14 @@ export function EnterpriseDeathValley({ onAppSelect }: EnterpriseDeathValleyProp
         <text
           x={PAD.left + chartW / 2} y={24}
           textAnchor="middle" fill={theme.text.primary} fontSize={sz(14)}
-          fontFamily="'IBM Plex Sans', sans-serif" fontWeight={600}
+          fontFamily={theme.font.sans} fontWeight={600}
         >
           Enterprise AI — ROI Death Valley
         </text>
         <text
           x={PAD.left + chartW / 2} y={44}
           textAnchor="middle" fill={theme.text.hint} fontSize={sz(9)}
-          fontFamily="'IBM Plex Mono', monospace"
+          fontFamily={theme.font.mono}
         >
           Low conversion + high churn = stuck in death valley
         </text>
@@ -197,7 +197,7 @@ export function EnterpriseDeathValley({ onAppSelect }: EnterpriseDeathValleyProp
         <text
           x={layout.xScale(data.avgConversion) + 4} y={PAD.top + chartH - 4}
           fill={theme.palette.cyan} fontSize={sz(7)}
-          fontFamily="'IBM Plex Mono', monospace" opacity={0.7}
+          fontFamily={theme.font.mono} opacity={0.7}
         >
           avg {pct(data.avgConversion)}
         </text>
@@ -209,7 +209,7 @@ export function EnterpriseDeathValley({ onAppSelect }: EnterpriseDeathValleyProp
         <text
           x={PAD.left + 4} y={layout.yScale(data.avgChurn) - 4}
           fill={theme.palette.cyan} fontSize={sz(7)}
-          fontFamily="'IBM Plex Mono', monospace" opacity={0.7}
+          fontFamily={theme.font.mono} opacity={0.7}
         >
           avg {pct(data.avgChurn)}
         </text>
@@ -239,7 +239,7 @@ export function EnterpriseDeathValley({ onAppSelect }: EnterpriseDeathValleyProp
                 <text
                   x={cx} y={cy - r - 4}
                   textAnchor="middle" fill={theme.text.primary} fontSize={sz(9)}
-                  fontFamily="'IBM Plex Sans', sans-serif" fontWeight={500}
+                  fontFamily={theme.font.sans} fontWeight={500}
                   style={{ pointerEvents: "none" }}
                 >
                   {app.label}
@@ -270,7 +270,7 @@ export function EnterpriseDeathValley({ onAppSelect }: EnterpriseDeathValleyProp
         background: theme.surface.overlay,
       }}>
         <div style={{
-          fontSize: sz(9), fontFamily: "'IBM Plex Mono', monospace",
+          fontSize: sz(9), fontFamily: theme.font.mono,
           color: theme.text.hint, letterSpacing: "0.08em", marginBottom: 12,
         }}>
           {selected ? "SELECTED APP" : "ALL APPS"}
@@ -279,7 +279,7 @@ export function EnterpriseDeathValley({ onAppSelect }: EnterpriseDeathValleyProp
         {selected ? (
           <div>
             <div style={{
-              fontSize: sz(13), fontFamily: "'IBM Plex Sans', sans-serif",
+              fontSize: sz(13), fontFamily: theme.font.sans,
               color: theme.text.primary, fontWeight: 600, marginBottom: 8,
               cursor: onAppSelect ? "pointer" : "default",
             }}
@@ -289,7 +289,7 @@ export function EnterpriseDeathValley({ onAppSelect }: EnterpriseDeathValleyProp
             </div>
             {selected.description && (
               <div style={{
-                fontSize: sz(10), fontFamily: "'IBM Plex Sans', sans-serif",
+                fontSize: sz(10), fontFamily: theme.font.sans,
                 color: theme.text.subtle, marginBottom: 12, lineHeight: 1.4,
               }}>
                 {selected.description}
@@ -302,13 +302,13 @@ export function EnterpriseDeathValley({ onAppSelect }: EnterpriseDeathValleyProp
                 border: `1px solid ${dotColor(selected)}33`,
               }}>
                 <div style={{
-                  fontSize: sz(8), fontFamily: "'IBM Plex Mono', monospace",
+                  fontSize: sz(8), fontFamily: theme.font.mono,
                   color: theme.text.hint, marginBottom: 4,
                 }}>
                   CONVERSION
                 </div>
                 <div style={{
-                  fontSize: sz(16), fontFamily: "'IBM Plex Mono', monospace",
+                  fontSize: sz(16), fontFamily: theme.font.mono,
                   color: dotColor(selected), fontWeight: 600,
                 }}>
                   {pct(selected.conversionRate)}
@@ -320,13 +320,13 @@ export function EnterpriseDeathValley({ onAppSelect }: EnterpriseDeathValleyProp
                 border: `1px solid ${dotColor(selected)}33`,
               }}>
                 <div style={{
-                  fontSize: sz(8), fontFamily: "'IBM Plex Mono', monospace",
+                  fontSize: sz(8), fontFamily: theme.font.mono,
                   color: theme.text.hint, marginBottom: 4,
                 }}>
                   CHURN/MO
                 </div>
                 <div style={{
-                  fontSize: sz(16), fontFamily: "'IBM Plex Mono', monospace",
+                  fontSize: sz(16), fontFamily: theme.font.mono,
                   color: dotColor(selected), fontWeight: 600,
                 }}>
                   {pct(selected.churnRate)}
@@ -336,14 +336,14 @@ export function EnterpriseDeathValley({ onAppSelect }: EnterpriseDeathValleyProp
             {selected.constraints.length > 0 && (
               <div>
                 <div style={{
-                  fontSize: sz(8), fontFamily: "'IBM Plex Mono', monospace",
+                  fontSize: sz(8), fontFamily: theme.font.mono,
                   color: theme.text.hint, marginBottom: 4, letterSpacing: "0.08em",
                 }}>
                   CONSTRAINTS
                 </div>
                 {selected.constraints.map((c, i) => (
                   <div key={i} style={{
-                    fontSize: sz(9), fontFamily: "'IBM Plex Sans', sans-serif",
+                    fontSize: sz(9), fontFamily: theme.font.sans,
                     color: theme.text.subtle, padding: "2px 0",
                   }}>
                     • {c}
@@ -352,18 +352,9 @@ export function EnterpriseDeathValley({ onAppSelect }: EnterpriseDeathValleyProp
               </div>
             )}
             {onAppSelect && (
-              <button
-                onClick={() => onAppSelect(selected.uri)}
-                style={{
-                  marginTop: 12, width: "100%", padding: "6px 12px",
-                  borderRadius: 6, border: `1px solid ${theme.border.default}`,
-                  background: "transparent", color: theme.palette.cyan,
-                  fontSize: sz(10), fontFamily: "'IBM Plex Mono', monospace",
-                  cursor: "pointer",
-                }}
-              >
+              <Button size="sm" color={theme.palette.cyan} onClick={() => onAppSelect(selected.uri)} style={{ marginTop: 12, width: "100%" }}>
                 View in Graph →
-              </button>
+              </Button>
             )}
           </div>
         ) : (
@@ -389,13 +380,13 @@ export function EnterpriseDeathValley({ onAppSelect }: EnterpriseDeathValleyProp
                       flexShrink: 0,
                     }} />
                     <span style={{
-                      fontSize: sz(10), fontFamily: "'IBM Plex Sans', sans-serif",
+                      fontSize: sz(10), fontFamily: theme.font.sans,
                       color: theme.text.secondary, flex: 1,
                     }}>
                       {app.label}
                     </span>
                     <span style={{
-                      fontSize: sz(9), fontFamily: "'IBM Plex Mono', monospace",
+                      fontSize: sz(9), fontFamily: theme.font.mono,
                       color, flexShrink: 0,
                     }}>
                       {pct(app.conversionRate)}
@@ -411,7 +402,7 @@ export function EnterpriseDeathValley({ onAppSelect }: EnterpriseDeathValleyProp
               borderTop: `1px solid ${theme.border.default}`,
             }}>
               <div style={{
-                fontSize: sz(8), fontFamily: "'IBM Plex Mono', monospace",
+                fontSize: sz(8), fontFamily: theme.font.mono,
                 color: theme.text.hint, letterSpacing: "0.08em", marginBottom: 8,
               }}>
                 ZONES
@@ -428,13 +419,13 @@ export function EnterpriseDeathValley({ onAppSelect }: EnterpriseDeathValleyProp
                     flexShrink: 0,
                   }} />
                   <span style={{
-                    fontSize: sz(9), fontFamily: "'IBM Plex Sans', sans-serif",
+                    fontSize: sz(9), fontFamily: theme.font.sans,
                     color: theme.text.subtle,
                   }}>
                     {z.label}
                   </span>
                   <span style={{
-                    fontSize: sz(8), fontFamily: "'IBM Plex Mono', monospace",
+                    fontSize: sz(8), fontFamily: theme.font.mono,
                     color: theme.text.faint, marginLeft: "auto",
                   }}>
                     {z.desc}

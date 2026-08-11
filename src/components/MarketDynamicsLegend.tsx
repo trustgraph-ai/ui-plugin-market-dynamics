@@ -1,4 +1,4 @@
-import { useTheme } from "@trustgraph/trustkit";
+import { useTheme, Button } from "@trustgraph/trustkit";
 import type { ClassCategory } from "../hooks/useMarketDynamicsState";
 
 interface MarketDynamicsLegendProps {
@@ -26,20 +26,17 @@ export function MarketDynamicsLegend({
       {categories.map(cat => {
         const hidden = hiddenCategories.has(cat.id);
         return (
-          <button
+          <Button
             key={cat.id}
+            size="sm"
+            active={!hidden}
+            color={cat.color}
             onClick={() => onToggle(cat.id)}
             style={{
               display: "flex",
               alignItems: "center",
               gap: 5,
-              padding: "3px 8px",
-              borderRadius: 4,
-              border: `1px solid ${hidden ? theme.border.default : cat.color + "44"}`,
-              background: hidden ? "transparent" : `${cat.color}11`,
-              cursor: "pointer",
               opacity: hidden ? 0.4 : 1,
-              transition: "all 0.2s",
             }}
           >
             <span style={{
@@ -52,7 +49,7 @@ export function MarketDynamicsLegend({
             }} />
             <span style={{
               fontSize: sz(9),
-              fontFamily: "'IBM Plex Mono', monospace",
+              fontFamily: theme.font.mono,
               color: hidden ? theme.text.faint : theme.text.subtle,
               whiteSpace: "nowrap",
             }}>
@@ -60,12 +57,12 @@ export function MarketDynamicsLegend({
             </span>
             <span style={{
               fontSize: sz(8),
-              fontFamily: "'IBM Plex Mono', monospace",
+              fontFamily: theme.font.mono,
               color: theme.text.hint,
             }}>
               {cat.count}
             </span>
-          </button>
+          </Button>
         );
       })}
     </div>

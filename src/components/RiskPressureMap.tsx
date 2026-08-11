@@ -1,5 +1,5 @@
 import { useState, useMemo, useRef, useEffect, useCallback } from "react";
-import { LoadingState, useTheme } from "@trustgraph/trustkit";
+import { LoadingState, useTheme, Button } from "@trustgraph/trustkit";
 import { useRiskPressureData } from "../hooks/useRiskPressureData";
 import type { PressureEntity, PressureCategory } from "../hooks/useRiskPressureData";
 
@@ -276,25 +276,13 @@ export function RiskPressureMap({ onEntitySelect }: RiskPressureMapProps) {
         gap: 12,
       }}>
         {selectedCategory ? (
-          <button
-            onClick={() => setSelectedCategory(null)}
-            style={{
-              padding: "4px 12px",
-              borderRadius: 6,
-              border: `1px solid ${theme.border.default}`,
-              background: "transparent",
-              color: theme.text.subtle,
-              fontSize: sz(10),
-              fontFamily: "'IBM Plex Mono', monospace",
-              cursor: "pointer",
-            }}
-          >
+          <Button size="sm" onClick={() => setSelectedCategory(null)}>
             ← All categories
-          </button>
+          </Button>
         ) : (
           <span style={{
             fontSize: sz(11),
-            fontFamily: "'IBM Plex Mono', monospace",
+            fontFamily: theme.font.mono,
             color: theme.text.subtle,
           }}>
             Sized by financial exposure (USD) or connection count · Click category to drill down
@@ -302,7 +290,7 @@ export function RiskPressureMap({ onEntitySelect }: RiskPressureMapProps) {
         )}
         <span style={{
           fontSize: sz(10),
-          fontFamily: "'IBM Plex Mono', monospace",
+          fontFamily: theme.font.mono,
           color: theme.text.hint,
         }}>
           {stats}
@@ -344,7 +332,7 @@ export function RiskPressureMap({ onEntitySelect }: RiskPressureMapProps) {
                     fill={block.category.color}
                     fontSize={sz(selectedCategory ? 11 : 9)}
                     fontWeight={700}
-                    fontFamily="'IBM Plex Mono', monospace"
+                    fontFamily={theme.font.mono}
                     letterSpacing="0.05em"
                     style={{ cursor: selectedCategory ? "default" : "pointer" }}
                     onClick={(e) => {
@@ -392,7 +380,7 @@ export function RiskPressureMap({ onEntitySelect }: RiskPressureMapProps) {
                           fillOpacity={isHovered ? 1 : 0.85}
                           fontSize={sz(minDim > 60 ? 9 : 7.5)}
                           fontWeight={600}
-                          fontFamily="'IBM Plex Sans', sans-serif"
+                          fontFamily={theme.font.sans}
                         >
                           {node.entity.label.length > Math.floor(r.width / 6)
                             ? node.entity.label.slice(0, Math.floor(r.width / 6)) + "…"
@@ -408,7 +396,7 @@ export function RiskPressureMap({ onEntitySelect }: RiskPressureMapProps) {
                           fill={block.category.color}
                           fillOpacity={0.8}
                           fontSize={sz(7.5)}
-                          fontFamily="'IBM Plex Mono', monospace"
+                          fontFamily={theme.font.mono}
                         >
                           {isFinancialValue(node.entity.value)
                             ? formatValue(node.entity.value)
@@ -443,14 +431,14 @@ export function RiskPressureMap({ onEntitySelect }: RiskPressureMapProps) {
               color: hoveredEntity.categoryColor,
               fontWeight: 700,
               fontSize: sz(12),
-              fontFamily: "'IBM Plex Sans', sans-serif",
+              fontFamily: theme.font.sans,
               marginBottom: 4,
             }}>
               {hoveredEntity.label}
             </div>
             <div style={{
               fontSize: sz(9),
-              fontFamily: "'IBM Plex Mono', monospace",
+              fontFamily: theme.font.mono,
               color: theme.text.hint,
               marginBottom: 6,
               textTransform: "uppercase",
@@ -462,7 +450,7 @@ export function RiskPressureMap({ onEntitySelect }: RiskPressureMapProps) {
             {isFinancialValue(hoveredEntity.value) && (
               <div style={{
                 fontSize: sz(11),
-                fontFamily: "'IBM Plex Mono', monospace",
+                fontFamily: theme.font.mono,
                 color: theme.text.primary,
                 marginBottom: 2,
               }}>
@@ -472,7 +460,7 @@ export function RiskPressureMap({ onEntitySelect }: RiskPressureMapProps) {
 
             <div style={{
               fontSize: sz(10),
-              fontFamily: "'IBM Plex Mono', monospace",
+              fontFamily: theme.font.mono,
               color: theme.text.subtle,
             }}>
               {hoveredEntity.outDegree} outgoing · {hoveredEntity.inDegree} incoming
@@ -482,7 +470,7 @@ export function RiskPressureMap({ onEntitySelect }: RiskPressureMapProps) {
               <div key={key} style={{ marginTop: 4 }}>
                 <span style={{
                   fontSize: sz(8),
-                  fontFamily: "'IBM Plex Mono', monospace",
+                  fontFamily: theme.font.mono,
                   color: theme.text.faint,
                   textTransform: "uppercase",
                 }}>
@@ -490,7 +478,7 @@ export function RiskPressureMap({ onEntitySelect }: RiskPressureMapProps) {
                 </span>
                 <span style={{
                   fontSize: sz(10),
-                  fontFamily: "'IBM Plex Mono', monospace",
+                  fontFamily: theme.font.mono,
                   color: theme.text.secondary,
                   marginLeft: 6,
                 }}>

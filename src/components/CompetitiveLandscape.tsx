@@ -1,5 +1,5 @@
 import { useMemo, useState, useCallback, useRef, useEffect } from "react";
-import { useTheme, LoadingState } from "@trustgraph/trustkit";
+import { useTheme, LoadingState, Button } from "@trustgraph/trustkit";
 import { useCompetitiveLandscapeData } from "../hooks/useCompetitiveLandscapeData";
 import type { CompetitorProfile, OrgType } from "../hooks/useCompetitiveLandscapeData";
 
@@ -121,14 +121,14 @@ export function CompetitiveLandscape({ onOrgSelect }: CompetitiveLandscapeProps)
         <text
           x={PAD.left + chartW / 2} y={24}
           textAnchor="middle" fill={theme.text.primary} fontSize={sz(14)}
-          fontFamily="'IBM Plex Sans', sans-serif" fontWeight={600}
+          fontFamily={theme.font.sans} fontWeight={600}
         >
           Competitive Landscape
         </text>
         <text
           x={PAD.left + chartW / 2} y={44}
           textAnchor="middle" fill={theme.text.hint} fontSize={sz(9)}
-          fontFamily="'IBM Plex Mono', monospace"
+          fontFamily={theme.font.mono}
         >
           Bubble size = total power draw · Position = spending vs earnings
         </text>
@@ -151,7 +151,7 @@ export function CompetitiveLandscape({ onOrgSelect }: CompetitiveLandscapeProps)
           x={layout.xScale(layout.maxRevenue * 0.5) + 8}
           y={layout.yScale(layout.maxRevenue * 0.5) - 6}
           fill={theme.text.faint} fontSize={sz(7)}
-          fontFamily="'IBM Plex Mono', monospace"
+          fontFamily={theme.font.mono}
           transform={`rotate(-35, ${layout.xScale(layout.maxRevenue * 0.5) + 8}, ${layout.yScale(layout.maxRevenue * 0.5) - 6})`}
         >
           break-even
@@ -169,7 +169,7 @@ export function CompetitiveLandscape({ onOrgSelect }: CompetitiveLandscapeProps)
               <text
                 x={layout.xScale(v)} y={PAD.top + chartH + 20}
                 textAnchor="middle" fill={theme.text.hint} fontSize={sz(8)}
-                fontFamily="'IBM Plex Mono', monospace"
+                fontFamily={theme.font.mono}
               >
                 {formatUSD(v)}
               </text>
@@ -187,7 +187,7 @@ export function CompetitiveLandscape({ onOrgSelect }: CompetitiveLandscapeProps)
               <text
                 x={PAD.left - 8} y={layout.yScale(v) + 3}
                 textAnchor="end" fill={theme.text.hint} fontSize={sz(8)}
-                fontFamily="'IBM Plex Mono', monospace"
+                fontFamily={theme.font.mono}
               >
                 {formatUSD(v)}
               </text>
@@ -199,14 +199,14 @@ export function CompetitiveLandscape({ onOrgSelect }: CompetitiveLandscapeProps)
         <text
           x={PAD.left + chartW / 2} y={PAD.top + chartH + 48}
           textAnchor="middle" fill={theme.text.subtle} fontSize={sz(10)}
-          fontFamily="'IBM Plex Mono', monospace"
+          fontFamily={theme.font.mono}
         >
           Capital Expenditure →
         </text>
         <text
           x={16} y={PAD.top + chartH / 2}
           textAnchor="middle" fill={theme.text.subtle} fontSize={sz(10)}
-          fontFamily="'IBM Plex Mono', monospace"
+          fontFamily={theme.font.mono}
           transform={`rotate(-90, 16, ${PAD.top + chartH / 2})`}
         >
           ← Revenue
@@ -216,7 +216,7 @@ export function CompetitiveLandscape({ onOrgSelect }: CompetitiveLandscapeProps)
         <text
           x={PAD.left + chartW * 0.15} y={PAD.top + 16}
           textAnchor="middle" fill="#10B98133" fontSize={sz(8)}
-          fontFamily="'IBM Plex Mono', monospace"
+          fontFamily={theme.font.mono}
           style={{ letterSpacing: "0.08em" }}
         >
           HIGH REVENUE · LOW SPEND
@@ -224,7 +224,7 @@ export function CompetitiveLandscape({ onOrgSelect }: CompetitiveLandscapeProps)
         <text
           x={PAD.left + chartW * 0.85} y={PAD.top + chartH - 8}
           textAnchor="middle" fill="#EF444433" fontSize={sz(8)}
-          fontFamily="'IBM Plex Mono', monospace"
+          fontFamily={theme.font.mono}
           style={{ letterSpacing: "0.08em" }}
         >
           HIGH SPEND · LOW REVENUE
@@ -273,7 +273,7 @@ export function CompetitiveLandscape({ onOrgSelect }: CompetitiveLandscapeProps)
                     x={cx} y={cy - r - 6}
                     textAnchor="middle" fill={active ? theme.text.primary : theme.text.subtle}
                     fontSize={sz(9)} fontWeight={active ? 600 : 400}
-                    fontFamily="'IBM Plex Sans', sans-serif"
+                    fontFamily={theme.font.sans}
                     style={{ pointerEvents: "none" }}
                   >
                     {comp.label}
@@ -284,7 +284,7 @@ export function CompetitiveLandscape({ onOrgSelect }: CompetitiveLandscapeProps)
                     x={cx} y={cy + 1}
                     textAnchor="middle" dominantBaseline="central"
                     fill={color} fontSize={sz(7)} fontWeight={600}
-                    fontFamily="'IBM Plex Mono', monospace"
+                    fontFamily={theme.font.mono}
                     style={{ pointerEvents: "none" }}
                   >
                     {formatPower(comp.totalPowerMW)}
@@ -308,13 +308,13 @@ export function CompetitiveLandscape({ onOrgSelect }: CompetitiveLandscapeProps)
         {selected ? (
           <div>
             <div style={{
-              fontSize: sz(9), fontFamily: "'IBM Plex Mono', monospace",
+              fontSize: sz(9), fontFamily: theme.font.mono,
               color: TYPE_COLORS[selected.orgType], letterSpacing: "0.08em", marginBottom: 4,
             }}>
               {TYPE_LABELS[selected.orgType].toUpperCase()}
             </div>
             <div style={{
-              fontSize: sz(13), fontFamily: "'IBM Plex Sans', sans-serif",
+              fontSize: sz(13), fontFamily: theme.font.sans,
               color: theme.text.primary, fontWeight: 600, marginBottom: 12,
               cursor: onOrgSelect ? "pointer" : "default",
             }}
@@ -338,13 +338,13 @@ export function CompetitiveLandscape({ onOrgSelect }: CompetitiveLandscapeProps)
                   border: `1px solid ${stat.color}22`,
                 }}>
                   <div style={{
-                    fontSize: sz(7), fontFamily: "'IBM Plex Mono', monospace",
+                    fontSize: sz(7), fontFamily: theme.font.mono,
                     color: theme.text.hint, marginBottom: 3, letterSpacing: "0.06em",
                   }}>
                     {stat.label}
                   </div>
                   <div style={{
-                    fontSize: sz(14), fontFamily: "'IBM Plex Mono', monospace",
+                    fontSize: sz(14), fontFamily: theme.font.mono,
                     color: stat.color, fontWeight: 600,
                   }}>
                     {stat.value}
@@ -354,24 +354,15 @@ export function CompetitiveLandscape({ onOrgSelect }: CompetitiveLandscapeProps)
             </div>
 
             {onOrgSelect && (
-              <button
-                onClick={() => onOrgSelect(selected.uri)}
-                style={{
-                  width: "100%", padding: "6px 12px",
-                  borderRadius: 6, border: `1px solid ${theme.border.default}`,
-                  background: "transparent", color: theme.palette.cyan,
-                  fontSize: sz(10), fontFamily: "'IBM Plex Mono', monospace",
-                  cursor: "pointer",
-                }}
-              >
+              <Button size="sm" color={theme.palette.cyan} onClick={() => onOrgSelect(selected.uri)} style={{ width: "100%" }}>
                 View in Graph →
-              </button>
+              </Button>
             )}
           </div>
         ) : (
           <div>
             <div style={{
-              fontSize: sz(9), fontFamily: "'IBM Plex Mono', monospace",
+              fontSize: sz(9), fontFamily: theme.font.mono,
               color: theme.text.hint, letterSpacing: "0.08em", marginBottom: 12,
             }}>
               {layout.comps.length} COMPETITORS
@@ -397,13 +388,13 @@ export function CompetitiveLandscape({ onOrgSelect }: CompetitiveLandscapeProps)
                       flexShrink: 0,
                     }} />
                     <span style={{
-                      fontSize: sz(9), fontFamily: "'IBM Plex Sans', sans-serif",
+                      fontSize: sz(9), fontFamily: theme.font.sans,
                       color: theme.text.secondary, flex: 1,
                     }}>
                       {comp.label}
                     </span>
                     <span style={{
-                      fontSize: sz(8), fontFamily: "'IBM Plex Mono', monospace",
+                      fontSize: sz(8), fontFamily: theme.font.mono,
                       color: theme.text.hint, flexShrink: 0,
                     }}>
                       {formatUSD(comp.totalCapex + comp.totalRevenue)}
@@ -419,7 +410,7 @@ export function CompetitiveLandscape({ onOrgSelect }: CompetitiveLandscapeProps)
               borderTop: `1px solid ${theme.border.default}`,
             }}>
               <div style={{
-                fontSize: sz(8), fontFamily: "'IBM Plex Mono', monospace",
+                fontSize: sz(8), fontFamily: theme.font.mono,
                 color: theme.text.hint, letterSpacing: "0.08em", marginBottom: 8,
               }}>
                 ORGANIZATION TYPE
@@ -434,7 +425,7 @@ export function CompetitiveLandscape({ onOrgSelect }: CompetitiveLandscapeProps)
                       flexShrink: 0,
                     }} />
                     <span style={{
-                      fontSize: sz(8), fontFamily: "'IBM Plex Sans', sans-serif",
+                      fontSize: sz(8), fontFamily: theme.font.sans,
                       color: theme.text.subtle,
                     }}>
                       {label}

@@ -135,7 +135,7 @@ export function CascadeFlowCanvas({
                 textAnchor="middle"
                 fill={depthColor}
                 fontSize={sz(9)}
-                fontFamily="'IBM Plex Mono', monospace"
+                fontFamily={theme.font.mono}
                 style={{ letterSpacing: "0.08em" }}
               >
                 {(DEPTH_LABELS[depth] || `LEVEL ${depth}`).toUpperCase()}
@@ -145,7 +145,7 @@ export function CascadeFlowCanvas({
                 textAnchor="middle"
                 fill={theme.text.hint}
                 fontSize={sz(8)}
-                fontFamily="'IBM Plex Mono', monospace"
+                fontFamily={theme.font.mono}
               >
                 {col.length} {col.length === 1 ? "entity" : "entities"}
               </text>
@@ -209,7 +209,7 @@ export function CascadeFlowCanvas({
                   x={(x1 + x2) / 2} y={(y1 + y2) / 2 - 8}
                   textAnchor="middle"
                   fill={theme.text.hint} fontSize={sz(8)}
-                  fontFamily="'IBM Plex Mono', monospace"
+                  fontFamily={theme.font.mono}
                 >
                   {edge.predicate}
                 </text>
@@ -252,7 +252,7 @@ export function CascadeFlowCanvas({
                 textAnchor="middle" dominantBaseline="central"
                 fill={highlight ? theme.text.primary : theme.text.secondary}
                 fontSize={sz(10.5)}
-                fontFamily="'IBM Plex Sans', sans-serif"
+                fontFamily={theme.font.sans}
                 fontWeight={isSelected ? 600 : 400}
               >
                 {node.label.length > 22 ? node.label.slice(0, 20) + "\u2026" : node.label}

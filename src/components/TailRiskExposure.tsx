@@ -119,14 +119,14 @@ export function TailRiskExposure({ onEntitySelect }: TailRiskExposureProps) {
           <text
             x={PAD.left + LABEL_W / 2} y={24}
             textAnchor="middle" fill={theme.text.primary} fontSize={sz(14)}
-            fontFamily="'IBM Plex Sans', sans-serif" fontWeight={600}
+            fontFamily={theme.font.sans} fontWeight={600}
           >
             Tail Risk Exposure Matrix
           </text>
           <text
             x={PAD.left + LABEL_W / 2} y={42}
             textAnchor="middle" fill={theme.text.hint} fontSize={sz(9)}
-            fontFamily="'IBM Plex Mono', monospace"
+            fontFamily={theme.font.mono}
           >
             {data.risks.length} risks · {matrix.orgs.length} exposed entities
           </text>
@@ -142,7 +142,7 @@ export function TailRiskExposure({ onEntitySelect }: TailRiskExposureProps) {
                   textAnchor="start"
                   fill={isHov ? theme.text.primary : theme.text.subtle}
                   fontSize={sz(8)} fontWeight={isHov ? 600 : 400}
-                  fontFamily="'IBM Plex Sans', sans-serif"
+                  fontFamily={theme.font.sans}
                   transform={`rotate(-55, ${x}, ${PAD.top - 10})`}
                   style={{ cursor: onEntitySelect ? "pointer" : "default" }}
                   onMouseEnter={() => setHoveredOrg(org.uri)}
@@ -177,7 +177,7 @@ export function TailRiskExposure({ onEntitySelect }: TailRiskExposureProps) {
                   textAnchor="end" dominantBaseline="central"
                   fill={isActive ? theme.text.primary : theme.text.secondary}
                   fontSize={sz(9)} fontWeight={isActive ? 600 : 400}
-                  fontFamily="'IBM Plex Sans', sans-serif"
+                  fontFamily={theme.font.sans}
                   style={{ cursor: "pointer" }}
                   onMouseEnter={() => setHoveredRisk(risk.uri)}
                   onMouseLeave={() => setHoveredRisk(null)}
@@ -191,7 +191,7 @@ export function TailRiskExposure({ onEntitySelect }: TailRiskExposureProps) {
                   x={PAD.left + LABEL_W - 12} y={y + 10}
                   textAnchor="end"
                   fill={color} fontSize={sz(7)} opacity={0.6}
-                  fontFamily="'IBM Plex Mono', monospace"
+                  fontFamily={theme.font.mono}
                   style={{ pointerEvents: "none" }}
                 >
                   {RISK_TYPE_LABELS[risk.riskType] || risk.riskType}
@@ -237,7 +237,7 @@ export function TailRiskExposure({ onEntitySelect }: TailRiskExposureProps) {
                         x={cx} y={y + 1}
                         textAnchor="middle" dominantBaseline="central"
                         fill={color} fontSize={sz(6)}
-                        fontFamily="'IBM Plex Mono', monospace" fontWeight={600}
+                        fontFamily={theme.font.mono} fontWeight={600}
                         style={{ pointerEvents: "none" }}
                       >
                         {rel === "invested" ? "INV" : rel === "impacted" ? "IMP" : "VUL"}
@@ -276,13 +276,13 @@ export function TailRiskExposure({ onEntitySelect }: TailRiskExposureProps) {
         {selectedRisk ? (
           <div>
             <div style={{
-              fontSize: sz(9), fontFamily: "'IBM Plex Mono', monospace",
+              fontSize: sz(9), fontFamily: theme.font.mono,
               color: RISK_COLORS[selectedRisk.riskType], letterSpacing: "0.08em", marginBottom: 4,
             }}>
               {(RISK_TYPE_LABELS[selectedRisk.riskType] || selectedRisk.riskType).toUpperCase()}
             </div>
             <div style={{
-              fontSize: sz(12), fontFamily: "'IBM Plex Sans', sans-serif",
+              fontSize: sz(12), fontFamily: theme.font.sans,
               color: theme.text.primary, fontWeight: 600, marginBottom: 8,
               cursor: onEntitySelect ? "pointer" : "default",
             }}
@@ -292,7 +292,7 @@ export function TailRiskExposure({ onEntitySelect }: TailRiskExposureProps) {
             </div>
             {selectedRisk.description && (
               <div style={{
-                fontSize: sz(9), fontFamily: "'IBM Plex Sans', sans-serif",
+                fontSize: sz(9), fontFamily: theme.font.sans,
                 color: theme.text.subtle, marginBottom: 12, lineHeight: 1.5,
               }}>
                 {selectedRisk.description}
@@ -305,13 +305,13 @@ export function TailRiskExposure({ onEntitySelect }: TailRiskExposureProps) {
                   padding: "8px 10px", borderRadius: 6, flex: 1, minWidth: 90,
                   background: "#F9731608", border: "1px solid #F9731622",
                 }}>
-                  <div style={{ fontSize: sz(7), fontFamily: "'IBM Plex Mono', monospace", color: theme.text.hint, marginBottom: 3 }}>
+                  <div style={{ fontSize: sz(7), fontFamily: theme.font.mono, color: theme.text.hint, marginBottom: 3 }}>
                     DEPRECIATION
                   </div>
-                  <div style={{ fontSize: sz(16), fontFamily: "'IBM Plex Mono', monospace", color: "#F97316", fontWeight: 600 }}>
+                  <div style={{ fontSize: sz(16), fontFamily: theme.font.mono, color: "#F97316", fontWeight: 600 }}>
                     {selectedRisk.obsolescenceRate}%
                   </div>
-                  <div style={{ fontSize: sz(7), fontFamily: "'IBM Plex Mono', monospace", color: theme.text.faint }}>
+                  <div style={{ fontSize: sz(7), fontFamily: theme.font.mono, color: theme.text.faint }}>
                     per year
                   </div>
                 </div>
@@ -321,10 +321,10 @@ export function TailRiskExposure({ onEntitySelect }: TailRiskExposureProps) {
                   padding: "8px 10px", borderRadius: 6, flex: 1, minWidth: 90,
                   background: "#EF444408", border: "1px solid #EF444422",
                 }}>
-                  <div style={{ fontSize: sz(7), fontFamily: "'IBM Plex Mono', monospace", color: theme.text.hint, marginBottom: 3 }}>
+                  <div style={{ fontSize: sz(7), fontFamily: theme.font.mono, color: theme.text.hint, marginBottom: 3 }}>
                     EXPOSURE
                   </div>
-                  <div style={{ fontSize: sz(16), fontFamily: "'IBM Plex Mono', monospace", color: "#EF4444", fontWeight: 600 }}>
+                  <div style={{ fontSize: sz(16), fontFamily: theme.font.mono, color: "#EF4444", fontWeight: 600 }}>
                     {formatUSD(selectedRisk.amountUSD)}
                   </div>
                 </div>
@@ -332,7 +332,7 @@ export function TailRiskExposure({ onEntitySelect }: TailRiskExposureProps) {
             </div>
 
             <div style={{
-              fontSize: sz(8), fontFamily: "'IBM Plex Mono', monospace",
+              fontSize: sz(8), fontFamily: theme.font.mono,
               color: theme.text.hint, letterSpacing: "0.08em", marginBottom: 8,
             }}>
               EXPOSED ENTITIES ({selectedRisk.exposedOrgs.length})
@@ -351,13 +351,13 @@ export function TailRiskExposure({ onEntitySelect }: TailRiskExposureProps) {
               >
                 <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
                   <span style={{
-                    fontSize: sz(9), fontFamily: "'IBM Plex Sans', sans-serif",
+                    fontSize: sz(9), fontFamily: theme.font.sans,
                     color: theme.text.secondary, flex: 1,
                   }}>
                     {org.label}
                   </span>
                   <span style={{
-                    fontSize: sz(7), fontFamily: "'IBM Plex Mono', monospace",
+                    fontSize: sz(7), fontFamily: theme.font.mono,
                     color: theme.text.faint, padding: "1px 4px", borderRadius: 3,
                     background: `${theme.text.primary}06`,
                   }}>
@@ -370,7 +370,7 @@ export function TailRiskExposure({ onEntitySelect }: TailRiskExposureProps) {
         ) : (
           <div>
             <div style={{
-              fontSize: sz(9), fontFamily: "'IBM Plex Mono', monospace",
+              fontSize: sz(9), fontFamily: theme.font.mono,
               color: theme.text.hint, letterSpacing: "0.08em", marginBottom: 12,
             }}>
               LEGEND
@@ -385,13 +385,13 @@ export function TailRiskExposure({ onEntitySelect }: TailRiskExposureProps) {
                   width: 28, height: 28, borderRadius: "50%", display: "flex",
                   alignItems: "center", justifyContent: "center",
                   background: "#6B728022", border: `1px ${item.style === "dashed" ? "dashed" : "solid"} #6B728066`,
-                  fontSize: sz(6), fontFamily: "'IBM Plex Mono', monospace",
+                  fontSize: sz(6), fontFamily: theme.font.mono,
                   color: "#6B7280", fontWeight: 600,
                 }}>
                   {item.code}
                 </div>
                 <span style={{
-                  fontSize: sz(9), fontFamily: "'IBM Plex Sans', sans-serif",
+                  fontSize: sz(9), fontFamily: theme.font.sans,
                   color: theme.text.subtle,
                 }}>
                   {item.label}
@@ -400,7 +400,7 @@ export function TailRiskExposure({ onEntitySelect }: TailRiskExposureProps) {
             ))}
 
             <div style={{
-              fontSize: sz(9), fontFamily: "'IBM Plex Mono', monospace",
+              fontSize: sz(9), fontFamily: theme.font.mono,
               color: theme.text.hint, letterSpacing: "0.08em", marginTop: 16, marginBottom: 8,
             }}>
               RISK TYPES
@@ -416,7 +416,7 @@ export function TailRiskExposure({ onEntitySelect }: TailRiskExposureProps) {
                     flexShrink: 0,
                   }} />
                   <span style={{
-                    fontSize: sz(8), fontFamily: "'IBM Plex Sans', sans-serif",
+                    fontSize: sz(8), fontFamily: theme.font.sans,
                     color: theme.text.subtle,
                   }}>
                     {label}
@@ -427,7 +427,7 @@ export function TailRiskExposure({ onEntitySelect }: TailRiskExposureProps) {
             <div style={{
               marginTop: 16, padding: "8px 0",
               borderTop: `1px solid ${theme.border.default}`,
-              fontSize: sz(8), fontFamily: "'IBM Plex Sans', sans-serif",
+              fontSize: sz(8), fontFamily: theme.font.sans,
               color: theme.text.faint, lineHeight: 1.5,
             }}>
               Click a row to see risk details. Click a column header to navigate to that entity.

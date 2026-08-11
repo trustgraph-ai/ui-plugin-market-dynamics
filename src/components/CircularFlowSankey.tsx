@@ -250,7 +250,7 @@ export function CircularFlowSankey() {
             textAnchor="middle"
             fill={i === 0 ? investColor : i === 2 ? buysColor : theme.text.faint}
             fontSize={sz(9)}
-            fontFamily="'IBM Plex Mono', monospace"
+            fontFamily={theme.font.mono}
             style={{ letterSpacing: "0.08em" }}
           >
             {COL_HEADERS[i]}
@@ -301,7 +301,7 @@ export function CircularFlowSankey() {
                   textAnchor="middle" dominantBaseline="central"
                   fill={theme.text.primary}
                   fontSize={sz(8)}
-                  fontFamily="'IBM Plex Mono', monospace"
+                  fontFamily={theme.font.mono}
                   style={{ pointerEvents: "none" }}
                 >
                   {link.type === "buys" ? "buys hardware" : link.type === "funds" ? "funds" : "invests"}
@@ -359,7 +359,7 @@ export function CircularFlowSankey() {
                 dominantBaseline="central"
                 fill={highlight ? theme.text.primary : theme.text.secondary}
                 fontSize={sz(node.isCircular ? 10.5 : 9.5)}
-                fontFamily="'IBM Plex Sans', sans-serif"
+                fontFamily={theme.font.sans}
                 fontWeight={node.isCircular || highlight ? 600 : 400}
               >
                 {node.label.length > 24 ? node.label.slice(0, 22) + "\u2026" : node.label}
@@ -372,20 +372,20 @@ export function CircularFlowSankey() {
         <g transform={`translate(${PAD_X}, ${containerSize.h - 20})`}>
           <rect x={0} y={0} width={10} height={10} rx={2} fill={investColor + "50"} />
           <text x={14} y={9} fill={theme.text.secondary} fontSize={sz(8)}
-            fontFamily="'IBM Plex Mono', monospace">Invests</text>
+            fontFamily={theme.font.mono}>Invests</text>
 
           <rect x={80} y={0} width={10} height={10} rx={2} fill={fundsColor + "50"} />
           <text x={94} y={9} fill={theme.text.secondary} fontSize={sz(8)}
-            fontFamily="'IBM Plex Mono', monospace">Funds customer</text>
+            fontFamily={theme.font.mono}>Funds customer</text>
 
           <rect x={200} y={0} width={10} height={10} rx={2} fill={buysColor + "50"} />
           <text x={214} y={9} fill={theme.text.secondary} fontSize={sz(8)}
-            fontFamily="'IBM Plex Mono', monospace">Buys hardware</text>
+            fontFamily={theme.font.mono}>Buys hardware</text>
 
           <rect x={320} y={0} width={10} height={10} rx={2} fill={circularColor + "50"}
             stroke={circularColor} strokeWidth={1} />
           <text x={334} y={9} fill={theme.text.secondary} fontSize={sz(8)}
-            fontFamily="'IBM Plex Mono', monospace">Circular flow</text>
+            fontFamily={theme.font.mono}>Circular flow</text>
         </g>
       </svg>
     </div>

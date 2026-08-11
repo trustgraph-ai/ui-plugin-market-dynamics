@@ -3,7 +3,7 @@ import { geoNaturalEarth1, geoPath } from "d3-geo";
 import type { GeoPermissibleObjects } from "d3-geo";
 import { feature } from "topojson-client";
 import type { Topology } from "topojson-specification";
-import { LoadingState, useTheme } from "@trustgraph/trustkit";
+import { LoadingState, useTheme, Button } from "@trustgraph/trustkit";
 import { usePowerDemandData } from "../hooks/usePowerDemandData";
 import type { PowerSite } from "../hooks/usePowerDemandData";
 
@@ -201,7 +201,7 @@ export function PowerDemandMap({ onClusterSelect }: PowerDemandMapProps) {
                   x={c.x} y={c.y + 3}
                   fill={theme.text.primary}
                   fontSize={r > 10 ? sz(8) : sz(6)}
-                  fontFamily="'IBM Plex Mono', monospace"
+                  fontFamily={theme.font.mono}
                   fontWeight={600}
                   textAnchor="middle"
                   opacity={isSelected ? 1 : isHovered ? 0.9 : 0.7}
@@ -215,7 +215,7 @@ export function PowerDemandMap({ onClusterSelect }: PowerDemandMapProps) {
                     x={c.x} y={c.y + r + 10}
                     fill={theme.text.hint}
                     fontSize={sz(6)}
-                    fontFamily="'IBM Plex Mono', monospace"
+                    fontFamily={theme.font.mono}
                     textAnchor="middle"
                     opacity={isHovered || isSelected ? 0.8 : 0.5}
                     style={{ pointerEvents: "none" }}
@@ -246,7 +246,7 @@ export function PowerDemandMap({ onClusterSelect }: PowerDemandMapProps) {
         <div>
           <div style={{
             fontSize: sz(11),
-            fontFamily: "'IBM Plex Mono', monospace",
+            fontFamily: theme.font.mono,
             color: theme.text.muted,
             marginBottom: 4,
             textTransform: "uppercase",
@@ -258,14 +258,14 @@ export function PowerDemandMap({ onClusterSelect }: PowerDemandMapProps) {
             fontSize: sz(28),
             fontWeight: 700,
             color: theme.palette.amber,
-            fontFamily: "'IBM Plex Mono', monospace",
+            fontFamily: theme.font.mono,
           }}>
             {totalDemandMW.toLocaleString()} MW
           </div>
           <div style={{
             fontSize: sz(10),
             color: theme.text.hint,
-            fontFamily: "'IBM Plex Mono', monospace",
+            fontFamily: theme.font.mono,
           }}>
             {sites.length} clusters · {gridCells.length} regions
           </div>
@@ -289,39 +289,29 @@ export function PowerDemandMap({ onClusterSelect }: PowerDemandMapProps) {
               }}>
                 <div style={{
                   fontSize: sz(10),
-                  fontFamily: "'IBM Plex Mono', monospace",
+                  fontFamily: theme.font.mono,
                   color: theme.text.muted,
                   textTransform: "uppercase",
                   letterSpacing: "0.05em",
                 }}>
                   Selected Region
                 </div>
-                <button
-                  onClick={() => setSelectedCellKey(null)}
-                  style={{
-                    background: "none",
-                    border: "none",
-                    color: theme.text.hint,
-                    fontSize: sz(10),
-                    cursor: "pointer",
-                    fontFamily: "'IBM Plex Mono', monospace",
-                  }}
-                >
+                <Button size="sm" onClick={() => setSelectedCellKey(null)} style={{ color: theme.text.hint }}>
                   ✕
-                </button>
+                </Button>
               </div>
               <div style={{
                 fontSize: sz(18),
                 fontWeight: 700,
                 color: theme.palette.amber,
-                fontFamily: "'IBM Plex Mono', monospace",
+                fontFamily: theme.font.mono,
               }}>
                 {selectedCell.totalMW.toLocaleString()} MW
               </div>
               <div style={{
                 fontSize: sz(10),
                 color: theme.text.hint,
-                fontFamily: "'IBM Plex Mono', monospace",
+                fontFamily: theme.font.mono,
               }}>
                 {selectedCell.sites.length} cluster{selectedCell.sites.length > 1 ? "s" : ""}
               </div>
@@ -352,7 +342,7 @@ export function PowerDemandMap({ onClusterSelect }: PowerDemandMapProps) {
                 <div style={{
                   fontSize: sz(10),
                   color: theme.text.subtle,
-                  fontFamily: "'IBM Plex Mono', monospace",
+                  fontFamily: theme.font.mono,
                   marginBottom: 1,
                 }}>
                   {site.orgLabel}
@@ -360,7 +350,7 @@ export function PowerDemandMap({ onClusterSelect }: PowerDemandMapProps) {
                 <div style={{
                   fontSize: sz(11),
                   color: colorForMW(site.powerMW, site.constraints.length > 0),
-                  fontFamily: "'IBM Plex Mono', monospace",
+                  fontFamily: theme.font.mono,
                   fontWeight: 600,
                 }}>
                   {site.powerMW.toLocaleString()} MW
@@ -371,7 +361,7 @@ export function PowerDemandMap({ onClusterSelect }: PowerDemandMapProps) {
                       <div key={i} style={{
                         fontSize: sz(9),
                         color: "#F87171",
-                        fontFamily: "'IBM Plex Mono', monospace",
+                        fontFamily: theme.font.mono,
                       }}>
                         ⚠ {c}
                       </div>
@@ -387,7 +377,7 @@ export function PowerDemandMap({ onClusterSelect }: PowerDemandMapProps) {
             <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
               <div style={{
                 fontSize: sz(10),
-                fontFamily: "'IBM Plex Mono', monospace",
+                fontFamily: theme.font.mono,
                 color: theme.text.muted,
                 textTransform: "uppercase",
                 letterSpacing: "0.05em",
@@ -411,7 +401,7 @@ export function PowerDemandMap({ onClusterSelect }: PowerDemandMapProps) {
                   }} />
                   <span style={{
                     fontSize: sz(10),
-                    fontFamily: "'IBM Plex Mono', monospace",
+                    fontFamily: theme.font.mono,
                     color: theme.text.subtle,
                   }}>
                     {item.label}
@@ -424,7 +414,7 @@ export function PowerDemandMap({ onClusterSelect }: PowerDemandMapProps) {
             <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
               <div style={{
                 fontSize: sz(10),
-                fontFamily: "'IBM Plex Mono', monospace",
+                fontFamily: theme.font.mono,
                 color: theme.text.muted,
                 textTransform: "uppercase",
                 letterSpacing: "0.05em",
@@ -446,7 +436,7 @@ export function PowerDemandMap({ onClusterSelect }: PowerDemandMapProps) {
                         style={{
                           fontSize: sz(11),
                           color: theme.text.primary,
-                          fontFamily: "'IBM Plex Mono', monospace",
+                          fontFamily: theme.font.mono,
                           cursor: onClusterSelect && org.uri ? "pointer" : "default",
                           textDecoration: onClusterSelect && org.uri ? "underline" : "none",
                           textDecorationColor: theme.text.hint,
@@ -458,7 +448,7 @@ export function PowerDemandMap({ onClusterSelect }: PowerDemandMapProps) {
                       <span style={{
                         fontSize: sz(10),
                         color: theme.text.subtle,
-                        fontFamily: "'IBM Plex Mono', monospace",
+                        fontFamily: theme.font.mono,
                       }}>
                         {org.totalMW.toLocaleString()} MW
                       </span>

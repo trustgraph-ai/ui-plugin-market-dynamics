@@ -1,5 +1,5 @@
 import { useState, useCallback } from "react";
-import { useTheme } from "@trustgraph/trustkit";
+import { useTheme, Button, Input } from "@trustgraph/trustkit";
 import type { RawNode } from "@trustgraph/trustkit";
 import type { CascadeLevel } from "../hooks/useCascadeData";
 
@@ -55,7 +55,7 @@ export function CascadePanel({
       {/* Title */}
       <div style={{
         fontSize: sz(10),
-        fontFamily: "'IBM Plex Mono', monospace",
+        fontFamily: theme.font.mono,
         fontWeight: 600,
         color: "#EF4444",
         letterSpacing: "0.1em",
@@ -68,7 +68,7 @@ export function CascadePanel({
       <div style={{ marginBottom: 16 }}>
         <div style={{
           fontSize: sz(9),
-          fontFamily: "'IBM Plex Mono', monospace",
+          fontFamily: theme.font.mono,
           color: theme.text.faint,
           textTransform: "uppercase",
           letterSpacing: "0.05em",
@@ -76,23 +76,10 @@ export function CascadePanel({
         }}>
           Select chokepoint
         </div>
-        <input
-          type="text"
+        <Input
           value={query}
-          onChange={(e) => handleSearch(e.target.value)}
+          onChange={handleSearch}
           placeholder="Search entities..."
-          style={{
-            width: "100%",
-            padding: "8px 10px",
-            borderRadius: 6,
-            border: `1px solid ${theme.border.default}`,
-            background: theme.surface.card,
-            color: theme.text.primary,
-            fontSize: sz(11),
-            fontFamily: "'IBM Plex Sans', sans-serif",
-            outline: "none",
-            boxSizing: "border-box",
-          }}
         />
 
         {/* Search results */}
@@ -106,7 +93,7 @@ export function CascadePanel({
             background: theme.surface.overlay,
           }}>
             {results.map(node => (
-              <button
+              <Button
                 key={node.id}
                 onClick={() => handleSelect(node)}
                 style={{
@@ -114,19 +101,13 @@ export function CascadePanel({
                   width: "100%",
                   textAlign: "left",
                   padding: "8px 10px",
-                  border: "none",
+                  borderRadius: 0,
                   borderBottom: `1px solid ${theme.border.subtle}`,
-                  background: "transparent",
-                  color: theme.text.primary,
-                  fontSize: sz(11),
-                  fontFamily: "'IBM Plex Sans', sans-serif",
-                  cursor: "pointer",
+                  fontFamily: theme.font.sans,
                 }}
-                onMouseEnter={(e) => { e.currentTarget.style.background = theme.surface.card; }}
-                onMouseLeave={(e) => { e.currentTarget.style.background = "transparent"; }}
               >
                 {node.label}
-              </button>
+              </Button>
             ))}
           </div>
         )}
@@ -134,7 +115,7 @@ export function CascadePanel({
         {searching && (
           <div style={{
             fontSize: sz(10),
-            fontFamily: "'IBM Plex Mono', monospace",
+            fontFamily: theme.font.mono,
             color: theme.text.hint,
             marginTop: 4,
           }}>
@@ -147,7 +128,7 @@ export function CascadePanel({
       <div style={{ marginBottom: 20 }}>
         <div style={{
           fontSize: sz(9),
-          fontFamily: "'IBM Plex Mono', monospace",
+          fontFamily: theme.font.mono,
           color: theme.text.faint,
           textTransform: "uppercase",
           letterSpacing: "0.05em",
@@ -157,26 +138,19 @@ export function CascadePanel({
         </div>
         <div style={{ display: "flex", gap: 4 }}>
           {[1, 2, 3, 4].map(d => (
-            <button
+            <Button
               key={d}
+              size="sm"
+              active={d === maxDepth}
+              color="#EF4444"
               onClick={() => {
                 onDepthChange(d);
                 if (startUri) onStart(startUri, d);
               }}
-              style={{
-                flex: 1,
-                padding: "5px 0",
-                borderRadius: 4,
-                border: `1px solid ${d === maxDepth ? "#EF444444" : theme.border.default}`,
-                background: d === maxDepth ? "#EF44441a" : "transparent",
-                color: d === maxDepth ? "#EF4444" : theme.text.subtle,
-                fontSize: sz(11),
-                fontFamily: "'IBM Plex Mono', monospace",
-                cursor: "pointer",
-              }}
+              style={{ flex: 1, padding: "5px 0" }}
             >
               {d}
-            </button>
+            </Button>
           ))}
         </div>
       </div>
@@ -194,7 +168,7 @@ export function CascadePanel({
           }}>
             <div style={{
               fontSize: sz(9),
-              fontFamily: "'IBM Plex Mono', monospace",
+              fontFamily: theme.font.mono,
               color: "#EF4444",
               textTransform: "uppercase",
               letterSpacing: "0.05em",
@@ -215,7 +189,7 @@ export function CascadePanel({
           {isRunning && (
             <div style={{
               fontSize: sz(10),
-              fontFamily: "'IBM Plex Mono', monospace",
+              fontFamily: theme.font.mono,
               color: theme.palette.amber,
               marginBottom: 12,
             }}>
@@ -228,7 +202,7 @@ export function CascadePanel({
             <div style={{ marginBottom: 16 }}>
               <div style={{
                 fontSize: sz(9),
-                fontFamily: "'IBM Plex Mono', monospace",
+                fontFamily: theme.font.mono,
                 color: theme.text.faint,
                 textTransform: "uppercase",
                 letterSpacing: "0.05em",
@@ -257,14 +231,14 @@ export function CascadePanel({
                   <span style={{
                     flex: 1,
                     fontSize: sz(10),
-                    fontFamily: "'IBM Plex Mono', monospace",
+                    fontFamily: theme.font.mono,
                     color: theme.text.secondary,
                   }}>
                     {DEPTH_LABELS[level.depth] || `Level ${level.depth}`}
                   </span>
                   <span style={{
                     fontSize: sz(10),
-                    fontFamily: "'IBM Plex Mono', monospace",
+                    fontFamily: theme.font.mono,
                     color: level.color,
                     fontWeight: 600,
                   }}>
@@ -279,7 +253,7 @@ export function CascadePanel({
           {stats && (
             <div style={{
               fontSize: sz(10),
-              fontFamily: "'IBM Plex Mono', monospace",
+              fontFamily: theme.font.mono,
               color: theme.text.hint,
               marginBottom: 16,
             }}>
@@ -288,21 +262,9 @@ export function CascadePanel({
           )}
 
           {/* Reset */}
-          <button
-            onClick={onReset}
-            style={{
-              padding: "6px 14px",
-              borderRadius: 6,
-              border: `1px solid ${theme.border.default}`,
-              background: "transparent",
-              color: theme.text.subtle,
-              fontSize: sz(10),
-              fontFamily: "'IBM Plex Mono', monospace",
-              cursor: "pointer",
-            }}
-          >
+          <Button size="sm" onClick={onReset}>
             Reset cascade
-          </button>
+          </Button>
         </>
       )}
 
@@ -310,7 +272,7 @@ export function CascadePanel({
       {!startUri && !isRunning && (
         <div style={{
           fontSize: sz(11),
-          fontFamily: "'IBM Plex Sans', sans-serif",
+          fontFamily: theme.font.sans,
           color: theme.text.hint,
           lineHeight: 1.5,
         }}>

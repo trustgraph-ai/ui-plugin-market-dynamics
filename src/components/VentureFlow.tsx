@@ -1,5 +1,5 @@
 import { useMemo, useState, useCallback, useRef, useEffect } from "react";
-import { useTheme, LoadingState } from "@trustgraph/trustkit";
+import { useTheme, LoadingState, Button } from "@trustgraph/trustkit";
 import { useVentureFlowData } from "../hooks/useVentureFlowData";
 import type { VentureDeal } from "../hooks/useVentureFlowData";
 
@@ -140,14 +140,14 @@ export function VentureFlow({ onEntitySelect }: VentureFlowProps) {
           <text
             x={layout.svgW / 2} y={24}
             textAnchor="middle" fill={theme.text.primary} fontSize={sz(14)}
-            fontFamily="'IBM Plex Sans', sans-serif" fontWeight={600}
+            fontFamily={theme.font.sans} fontWeight={600}
           >
             Venture Capital Flow
           </text>
           <text
             x={layout.svgW / 2} y={42}
             textAnchor="middle" fill={theme.text.hint} fontSize={sz(9)}
-            fontFamily="'IBM Plex Mono', monospace"
+            fontFamily={theme.font.mono}
           >
             {formatUSD(data.totalVenture)} venture · {formatUSD(data.totalCircular)} circular · {data.deals.length} deals
           </text>
@@ -161,7 +161,7 @@ export function VentureFlow({ onEntitySelect }: VentureFlowProps) {
             <text key={h.label}
               x={h.x} y={PAD.top - 16}
               textAnchor="middle" fill={h.color} fontSize={sz(8)}
-              fontFamily="'IBM Plex Mono', monospace"
+              fontFamily={theme.font.mono}
               style={{ letterSpacing: "0.1em" }}
             >
               {h.label}
@@ -233,7 +233,7 @@ export function VentureFlow({ onEntitySelect }: VentureFlowProps) {
                   <text
                     x={(x1 + x2) / 2} y={loopY + 16}
                     textAnchor="middle" fill={HARDWARE_COLOR} fontSize={sz(7)}
-                    fontFamily="'IBM Plex Mono', monospace" opacity={0.7}
+                    fontFamily={theme.font.mono} opacity={0.7}
                   >
                     buys hardware back
                   </text>
@@ -262,7 +262,7 @@ export function VentureFlow({ onEntitySelect }: VentureFlowProps) {
                   x={layout.col1X + 10} y={inv.y - 3}
                   fill={active ? theme.text.primary : theme.text.secondary}
                   fontSize={sz(9)} fontWeight={active ? 600 : 400}
-                  fontFamily="'IBM Plex Sans', sans-serif"
+                  fontFamily={theme.font.sans}
                   style={{ pointerEvents: "none" }}
                 >
                   {inv.label.length > 24 ? inv.label.slice(0, 22) + "\u2026" : inv.label}
@@ -271,7 +271,7 @@ export function VentureFlow({ onEntitySelect }: VentureFlowProps) {
                   <text
                     x={layout.col1X + 10} y={inv.y + 10}
                     fill={FUNDING_COLOR} fontSize={sz(7)} opacity={0.7}
-                    fontFamily="'IBM Plex Mono', monospace"
+                    fontFamily={theme.font.mono}
                     style={{ pointerEvents: "none" }}
                   >
                     {formatUSD(inv.totalUSD)} · {inv.dealCount} deal{inv.dealCount > 1 ? "s" : ""}
@@ -303,7 +303,7 @@ export function VentureFlow({ onEntitySelect }: VentureFlowProps) {
                   x={layout.col2X + 10} y={y - 3}
                   fill={active || isSel ? theme.text.primary : theme.text.secondary}
                   fontSize={sz(8)} fontWeight={active || isSel ? 600 : 400}
-                  fontFamily="'IBM Plex Sans', sans-serif"
+                  fontFamily={theme.font.sans}
                   style={{ pointerEvents: "none" }}
                 >
                   {deal.label.length > 26 ? deal.label.slice(0, 24) + "\u2026" : deal.label}
@@ -311,7 +311,7 @@ export function VentureFlow({ onEntitySelect }: VentureFlowProps) {
                 <text
                   x={layout.col2X + 10} y={y + 10}
                   fill={color} fontSize={sz(7)} opacity={0.8}
-                  fontFamily="'IBM Plex Mono', monospace"
+                  fontFamily={theme.font.mono}
                   style={{ pointerEvents: "none" }}
                 >
                   {formatUSD(deal.amountUSD)}
@@ -341,7 +341,7 @@ export function VentureFlow({ onEntitySelect }: VentureFlowProps) {
                   x={layout.col3X + 10} y={rec.y - 3}
                   fill={active ? theme.text.primary : theme.text.secondary}
                   fontSize={sz(9)} fontWeight={active ? 600 : 400}
-                  fontFamily="'IBM Plex Sans', sans-serif"
+                  fontFamily={theme.font.sans}
                   style={{ pointerEvents: "none" }}
                 >
                   {rec.label.length > 24 ? rec.label.slice(0, 22) + "\u2026" : rec.label}
@@ -349,7 +349,7 @@ export function VentureFlow({ onEntitySelect }: VentureFlowProps) {
                 <text
                   x={layout.col3X + 10} y={rec.y + 10}
                   fill={VENTURE_COLOR} fontSize={sz(7)} opacity={0.7}
-                  fontFamily="'IBM Plex Mono', monospace"
+                  fontFamily={theme.font.mono}
                   style={{ pointerEvents: "none" }}
                 >
                   {formatUSD(rec.totalUSD)} · {rec.dealCount} deal{rec.dealCount > 1 ? "s" : ""}
@@ -373,14 +373,14 @@ export function VentureFlow({ onEntitySelect }: VentureFlowProps) {
         {selectedDeal ? (
           <div>
             <div style={{
-              fontSize: sz(9), fontFamily: "'IBM Plex Mono', monospace",
+              fontSize: sz(9), fontFamily: theme.font.mono,
               color: selectedDeal.isCircular ? CIRCULAR_COLOR : VENTURE_COLOR,
               letterSpacing: "0.08em", marginBottom: 4,
             }}>
               {selectedDeal.isCircular ? "CIRCULAR DEAL" : "VENTURE INVESTMENT"}
             </div>
             <div style={{
-              fontSize: sz(12), fontFamily: "'IBM Plex Sans', sans-serif",
+              fontSize: sz(12), fontFamily: theme.font.sans,
               color: theme.text.primary, fontWeight: 600, marginBottom: 8,
               cursor: onEntitySelect ? "pointer" : "default",
             }}
@@ -394,10 +394,10 @@ export function VentureFlow({ onEntitySelect }: VentureFlowProps) {
                 flex: 1, padding: "8px 10px", borderRadius: 6,
                 background: `${VENTURE_COLOR}08`, border: `1px solid ${VENTURE_COLOR}22`,
               }}>
-                <div style={{ fontSize: sz(7), fontFamily: "'IBM Plex Mono', monospace", color: theme.text.hint, marginBottom: 3 }}>
+                <div style={{ fontSize: sz(7), fontFamily: theme.font.mono, color: theme.text.hint, marginBottom: 3 }}>
                   AMOUNT
                 </div>
-                <div style={{ fontSize: sz(16), fontFamily: "'IBM Plex Mono', monospace", color: VENTURE_COLOR, fontWeight: 600 }}>
+                <div style={{ fontSize: sz(16), fontFamily: theme.font.mono, color: VENTURE_COLOR, fontWeight: 600 }}>
                   {formatUSD(selectedDeal.amountUSD)}
                 </div>
               </div>
@@ -406,10 +406,10 @@ export function VentureFlow({ onEntitySelect }: VentureFlowProps) {
                   flex: 1, padding: "8px 10px", borderRadius: 6,
                   background: `${theme.text.primary}04`, border: `1px solid ${theme.border.default}`,
                 }}>
-                  <div style={{ fontSize: sz(7), fontFamily: "'IBM Plex Mono', monospace", color: theme.text.hint, marginBottom: 3 }}>
+                  <div style={{ fontSize: sz(7), fontFamily: theme.font.mono, color: theme.text.hint, marginBottom: 3 }}>
                     PERIOD
                   </div>
-                  <div style={{ fontSize: sz(14), fontFamily: "'IBM Plex Mono', monospace", color: theme.text.primary, fontWeight: 600 }}>
+                  <div style={{ fontSize: sz(14), fontFamily: theme.font.mono, color: theme.text.primary, fontWeight: 600 }}>
                     {selectedDeal.fiscalPeriod}
                   </div>
                 </div>
@@ -417,7 +417,7 @@ export function VentureFlow({ onEntitySelect }: VentureFlowProps) {
             </div>
 
             <div style={{
-              fontSize: sz(8), fontFamily: "'IBM Plex Mono', monospace",
+              fontSize: sz(8), fontFamily: theme.font.mono,
               color: theme.text.hint, letterSpacing: "0.08em", marginBottom: 6,
             }}>
               RECIPIENT
@@ -426,7 +426,7 @@ export function VentureFlow({ onEntitySelect }: VentureFlowProps) {
               style={{
                 padding: "6px 8px", marginBottom: 12, borderRadius: 4,
                 cursor: "pointer", fontSize: sz(10),
-                fontFamily: "'IBM Plex Sans', sans-serif",
+                fontFamily: theme.font.sans,
                 color: theme.text.primary,
               }}
               onClick={() => onEntitySelect?.(selectedDeal.ownerUri)}
@@ -437,7 +437,7 @@ export function VentureFlow({ onEntitySelect }: VentureFlowProps) {
             {selectedDeal.investors.length > 0 && (
               <>
                 <div style={{
-                  fontSize: sz(8), fontFamily: "'IBM Plex Mono', monospace",
+                  fontSize: sz(8), fontFamily: theme.font.mono,
                   color: theme.text.hint, letterSpacing: "0.08em", marginBottom: 6,
                 }}>
                   INVESTORS ({selectedDeal.investors.length})
@@ -448,7 +448,7 @@ export function VentureFlow({ onEntitySelect }: VentureFlowProps) {
                     style={{
                       padding: "5px 8px", marginBottom: 2, borderRadius: 4,
                       cursor: "pointer",
-                      fontSize: sz(9), fontFamily: "'IBM Plex Sans', sans-serif",
+                      fontSize: sz(9), fontFamily: theme.font.sans,
                       color: theme.text.secondary,
                     }}
                     onClick={() => onEntitySelect?.(inv.uri)}
@@ -463,7 +463,7 @@ export function VentureFlow({ onEntitySelect }: VentureFlowProps) {
               <div style={{
                 marginTop: 12, padding: "8px 10px", borderRadius: 6,
                 background: `${CIRCULAR_COLOR}08`, border: `1px solid ${CIRCULAR_COLOR}22`,
-                fontSize: sz(8), fontFamily: "'IBM Plex Sans', sans-serif",
+                fontSize: sz(8), fontFamily: theme.font.sans,
                 color: CIRCULAR_COLOR, lineHeight: 1.5,
               }}>
                 Circular: investor funds recipient, recipient buys hardware back from investor
@@ -471,24 +471,15 @@ export function VentureFlow({ onEntitySelect }: VentureFlowProps) {
             )}
 
             {onEntitySelect && (
-              <button
-                onClick={() => onEntitySelect(selectedDeal.uri)}
-                style={{
-                  marginTop: 12, width: "100%", padding: "6px 12px",
-                  borderRadius: 6, border: `1px solid ${theme.border.default}`,
-                  background: "transparent", color: theme.palette.cyan,
-                  fontSize: sz(10), fontFamily: "'IBM Plex Mono', monospace",
-                  cursor: "pointer",
-                }}
-              >
+              <Button size="sm" color={theme.palette.cyan} onClick={() => onEntitySelect(selectedDeal.uri)} style={{ marginTop: 12, width: "100%" }}>
                 View in Graph →
-              </button>
+              </Button>
             )}
           </div>
         ) : (
           <div>
             <div style={{
-              fontSize: sz(9), fontFamily: "'IBM Plex Mono', monospace",
+              fontSize: sz(9), fontFamily: theme.font.mono,
               color: theme.text.hint, letterSpacing: "0.08em", marginBottom: 12,
             }}>
               FLOW SUMMARY
@@ -498,10 +489,10 @@ export function VentureFlow({ onEntitySelect }: VentureFlowProps) {
                 flex: 1, padding: "8px 10px", borderRadius: 6,
                 background: `${VENTURE_COLOR}08`, border: `1px solid ${VENTURE_COLOR}22`,
               }}>
-                <div style={{ fontSize: sz(7), fontFamily: "'IBM Plex Mono', monospace", color: theme.text.hint, marginBottom: 3 }}>
+                <div style={{ fontSize: sz(7), fontFamily: theme.font.mono, color: theme.text.hint, marginBottom: 3 }}>
                   VENTURE
                 </div>
-                <div style={{ fontSize: sz(14), fontFamily: "'IBM Plex Mono', monospace", color: VENTURE_COLOR, fontWeight: 600 }}>
+                <div style={{ fontSize: sz(14), fontFamily: theme.font.mono, color: VENTURE_COLOR, fontWeight: 600 }}>
                   {formatUSD(data.totalVenture)}
                 </div>
               </div>
@@ -509,10 +500,10 @@ export function VentureFlow({ onEntitySelect }: VentureFlowProps) {
                 flex: 1, padding: "8px 10px", borderRadius: 6,
                 background: `${CIRCULAR_COLOR}08`, border: `1px solid ${CIRCULAR_COLOR}22`,
               }}>
-                <div style={{ fontSize: sz(7), fontFamily: "'IBM Plex Mono', monospace", color: theme.text.hint, marginBottom: 3 }}>
+                <div style={{ fontSize: sz(7), fontFamily: theme.font.mono, color: theme.text.hint, marginBottom: 3 }}>
                   CIRCULAR
                 </div>
-                <div style={{ fontSize: sz(14), fontFamily: "'IBM Plex Mono', monospace", color: CIRCULAR_COLOR, fontWeight: 600 }}>
+                <div style={{ fontSize: sz(14), fontFamily: theme.font.mono, color: CIRCULAR_COLOR, fontWeight: 600 }}>
                   {formatUSD(data.totalCircular)}
                 </div>
               </div>
@@ -520,7 +511,7 @@ export function VentureFlow({ onEntitySelect }: VentureFlowProps) {
 
             {/* Legend */}
             <div style={{
-              fontSize: sz(8), fontFamily: "'IBM Plex Mono', monospace",
+              fontSize: sz(8), fontFamily: theme.font.mono,
               color: theme.text.hint, letterSpacing: "0.08em", marginBottom: 8,
             }}>
               LEGEND
@@ -539,7 +530,7 @@ export function VentureFlow({ onEntitySelect }: VentureFlowProps) {
                   flexShrink: 0,
                 }} />
                 <span style={{
-                  fontSize: sz(8), fontFamily: "'IBM Plex Sans', sans-serif",
+                  fontSize: sz(8), fontFamily: theme.font.sans,
                   color: theme.text.subtle,
                 }}>
                   {item.label}
@@ -550,7 +541,7 @@ export function VentureFlow({ onEntitySelect }: VentureFlowProps) {
             <div style={{
               marginTop: 16, padding: "8px 0",
               borderTop: `1px solid ${theme.border.default}`,
-              fontSize: sz(8), fontFamily: "'IBM Plex Sans', sans-serif",
+              fontSize: sz(8), fontFamily: theme.font.sans,
               color: theme.text.faint, lineHeight: 1.5,
             }}>
               Hover to trace flows. Click deals for details. Click investors or recipients to navigate to graph.

@@ -1,5 +1,5 @@
 import { useState, useCallback } from "react";
-import { RawGraphCanvas, RawGraphCanvas3D, RawNodeDetailPanel, RawNodeSearch, SplitPane, LoadingState, useTheme } from "@trustgraph/trustkit";
+import { RawGraphCanvas, RawGraphCanvas3D, RawNodeDetailPanel, RawNodeSearch, SplitPane, LoadingState, useTheme, Button } from "@trustgraph/trustkit";
 import type { RawNode } from "@trustgraph/trustkit";
 import { useMarketDynamicsState } from "../hooks/useMarketDynamicsState";
 import { useCascadeData } from "../hooks/useCascadeData";
@@ -70,17 +70,7 @@ export function MarketDynamicsExplorer({ startUri }: MarketDynamicsExplorerProps
     />
   ) : null;
 
-  const modeButtonStyle = (active: boolean, color?: string) => ({
-    padding: "5px 12px",
-    borderRadius: 6,
-    border: `1px solid ${active ? (color || theme.palette.cyan) + "44" : theme.border.default}`,
-    background: active ? `${color || theme.palette.cyan}1a` : "transparent",
-    color: active ? (color || theme.palette.cyan) : theme.text.subtle,
-    fontSize: sz(11),
-    fontFamily: "'IBM Plex Mono', monospace",
-    cursor: "pointer" as const,
-    transition: "all 0.2s",
-  });
+  const modeColor = (color?: string) => color || theme.palette.cyan;
 
   const graphCanvas = state.visibleNodes.length > 0 ? (
     mode === "graph3d" ? (
@@ -152,71 +142,32 @@ export function MarketDynamicsExplorer({ startUri }: MarketDynamicsExplorerProps
       }}>
         {/* Mode toggle */}
         <div style={{ display: "flex", gap: 2 }}>
-          <button onClick={() => setMode("graph")} style={modeButtonStyle(mode === "graph")}>
-            2D
-          </button>
-          <button onClick={() => setMode("graph3d")} style={modeButtonStyle(mode === "graph3d")}>
-            3D
-          </button>
-          <button onClick={() => setMode("pressure")} style={modeButtonStyle(mode === "pressure")}>
-            Pressure
-          </button>
-          <button onClick={() => setMode("cascade")} style={modeButtonStyle(mode === "cascade", "#EF4444")}>
-            Cascade
-          </button>
-          <button onClick={() => setMode("tension")} style={modeButtonStyle(mode === "tension", "#F59E0B")}>
-            Tension
-          </button>
-          <button onClick={() => setMode("circular")} style={modeButtonStyle(mode === "circular", "#818CF8")}>
-            Circular
-          </button>
-          <button onClick={() => setMode("power")} style={modeButtonStyle(mode === "power", "#F59E0B")}>
-            Power
-          </button>
-          <button onClick={() => setMode("deathvalley")} style={modeButtonStyle(mode === "deathvalley", "#EF4444")}>
-            Death Valley
-          </button>
-          <button onClick={() => setMode("supplychain")} style={modeButtonStyle(mode === "supplychain", "#F97316")}>
-            Supply Chain
-          </button>
-          <button onClick={() => setMode("landscape")} style={modeButtonStyle(mode === "landscape", "#3B82F6")}>
-            Landscape
-          </button>
-          <button onClick={() => setMode("tailrisk")} style={modeButtonStyle(mode === "tailrisk", "#F97316")}>
-            Tail Risk
-          </button>
-          <button onClick={() => setMode("venture")} style={modeButtonStyle(mode === "venture", "#8B5CF6")}>
-            Venture
-          </button>
+          <Button size="sm" active={mode === "graph"} color={modeColor()} onClick={() => setMode("graph")}>2D</Button>
+          <Button size="sm" active={mode === "graph3d"} color={modeColor()} onClick={() => setMode("graph3d")}>3D</Button>
+          <Button size="sm" active={mode === "pressure"} color={modeColor()} onClick={() => setMode("pressure")}>Pressure</Button>
+          <Button size="sm" active={mode === "cascade"} color={modeColor("#EF4444")} onClick={() => setMode("cascade")}>Cascade</Button>
+          <Button size="sm" active={mode === "tension"} color={modeColor("#F59E0B")} onClick={() => setMode("tension")}>Tension</Button>
+          <Button size="sm" active={mode === "circular"} color={modeColor("#818CF8")} onClick={() => setMode("circular")}>Circular</Button>
+          <Button size="sm" active={mode === "power"} color={modeColor("#F59E0B")} onClick={() => setMode("power")}>Power</Button>
+          <Button size="sm" active={mode === "deathvalley"} color={modeColor("#EF4444")} onClick={() => setMode("deathvalley")}>Death Valley</Button>
+          <Button size="sm" active={mode === "supplychain"} color={modeColor("#F97316")} onClick={() => setMode("supplychain")}>Supply Chain</Button>
+          <Button size="sm" active={mode === "landscape"} color={modeColor("#3B82F6")} onClick={() => setMode("landscape")}>Landscape</Button>
+          <Button size="sm" active={mode === "tailrisk"} color={modeColor("#F97316")} onClick={() => setMode("tailrisk")}>Tail Risk</Button>
+          <Button size="sm" active={mode === "venture"} color={modeColor("#8B5CF6")} onClick={() => setMode("venture")}>Venture</Button>
         </div>
 
         <div style={{ width: 1, height: 20, background: theme.border.default, margin: "0 4px" }} />
 
         {isGraphMode && (
           <>
-            <button
-              onClick={() => setShowSearch(!showSearch)}
-              style={modeButtonStyle(showSearch)}
-            >
+            <Button size="sm" active={showSearch} color={modeColor()} onClick={() => setShowSearch(!showSearch)}>
               Search
-            </button>
+            </Button>
 
             {state.visibleNodes.length > 0 && (
-              <button
-                onClick={state.handleReset}
-                style={{
-                  padding: "5px 12px",
-                  borderRadius: 6,
-                  border: `1px solid ${theme.border.default}`,
-                  background: "transparent",
-                  color: theme.text.faint,
-                  fontSize: sz(11),
-                  fontFamily: "'IBM Plex Mono', monospace",
-                  cursor: "pointer",
-                }}
-              >
+              <Button size="sm" onClick={state.handleReset}>
                 Clear
-              </button>
+              </Button>
             )}
 
             <div style={{ flex: 1 }}>
@@ -230,7 +181,7 @@ export function MarketDynamicsExplorer({ startUri }: MarketDynamicsExplorerProps
             {state.isFetching && !showSearch && (
               <span style={{
                 fontSize: sz(10),
-                fontFamily: "'IBM Plex Mono', monospace",
+                fontFamily: theme.font.mono,
                 color: theme.palette.amber,
               }}>
                 loading...
@@ -239,7 +190,7 @@ export function MarketDynamicsExplorer({ startUri }: MarketDynamicsExplorerProps
 
             <span style={{
               fontSize: sz(10),
-              fontFamily: "'IBM Plex Mono', monospace",
+              fontFamily: theme.font.mono,
               color: theme.text.hint,
             }}>
               {state.stats}
@@ -253,7 +204,7 @@ export function MarketDynamicsExplorer({ startUri }: MarketDynamicsExplorerProps
             {cascade.stats && (
               <span style={{
                 fontSize: sz(10),
-                fontFamily: "'IBM Plex Mono', monospace",
+                fontFamily: theme.font.mono,
                 color: theme.text.hint,
               }}>
                 {cascade.stats}
